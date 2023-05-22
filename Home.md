@@ -11,7 +11,6 @@ Fastboot-flashable images are the recommended way to install Droidian. Fastboot-
 
 Expected:
 * [Unlocked bootloader](https://forum.xda-developers.com/t/guide-unlock-root-how-to-unlock-bootloader-flash-arrowos-v11-0-rom-and-root-xiaomi-poco-x3-pro.4267623/)
-* [TWRP](https://dl.twrp.me/vayu/) or maybe any other recovery capable of flashing zips.
 * Installed fastboot
 
 Installation:
