@@ -1,9 +1,6 @@
 # Installation guide
 
-Expected:
-* [Unlocked bootloader](https://forum.xda-developers.com/t/guide-unlock-root-how-to-unlock-bootloader-flash-arrowos-v11-0-rom-and-root-xiaomi-poco-x3-pro.4267623/)
-* [TWRP](https://dl.twrp.me/vayu/) or maybe any other recovery capable of flashing zips.
-* Installed fastboot
+
 
 **Do not use usb 3.0 ports for sideloading, it can lead to problems**
 
@@ -11,6 +8,13 @@ Expected:
 
 ## The recommended way
 Fastboot-flashable images are the recommended way to install Droidian. Fastboot-flashable image is device-specific, support Full Disk Encryption, and make use of the whole userdata partition.
+
+Expected:
+* [Unlocked bootloader](https://forum.xda-developers.com/t/guide-unlock-root-how-to-unlock-bootloader-flash-arrowos-v11-0-rom-and-root-xiaomi-poco-x3-pro.4267623/)
+* [TWRP](https://dl.twrp.me/vayu/) or maybe any other recovery capable of flashing zips.
+* Installed fastboot
+
+Installation:
 
 1. Download and extract latest rootfs image - [droidian-UNOFFICIAL-phosh-phone-xiaomi_vayu-api30-arm64-nightly_XXXXXXX.zip](https://github.com/droidian-vayu/droidian-images/releases)
 2. Reboot your phone to fastboot
@@ -27,11 +31,18 @@ Currently available bundles:
 * Devtools: Useful development tools for porters, not available in nightlies as they're embedded in the rootfs
 * Adaptation bundle: Device specific bundle (containing kernel, device-specific settings, etc)
 
-**Keep in mind that is still recommended to go the first way using fastboot-flashable image.**
+_**Keep in mind that it is still recommended to go the first way using fastboot-flashable image.**_
 
 **Do not use usb 3.0 ports for sideloading, it can lead to problems**
 
-**Android 11 based rom is expected on device**
+Expected:
+
+* [Unlocked bootloader](https://forum.xda-developers.com/t/guide-unlock-root-how-to-unlock-bootloader-flash-arrowos-v11-0-rom-and-root-xiaomi-poco-x3-pro.4267623/)
+* [TWRP](https://dl.twrp.me/vayu/) or maybe any other recovery capable of flashing zips.
+* Android 11 based rom
+* Installed fastboot
+
+Installation:
 
 1. Reboot into TWRP
 4. Flash latest stable Droidian rootfs from [here](https://github.com/droidian-images/droidian/releases) (droidian-OFFICIAL-phosh-phone-rootfs-api30-arm64).
@@ -108,14 +119,6 @@ deb http://droidian-libhybris.repo.droidian.org/bullseye-flatpak/ bullseye main
 deb http://droidian-halium-wrappers.repo.droidian.org/bullseye-tls-padding-flatpak/ bullseye main
 ```
 This will switch to using GPU accelerated flatpaks.
-
-### Default scaling
-If you want, you can change default scaling by editing ```/usr/share/phosh/phoc.ini```
-
-```
-[output:HWCOMPOSER-1]
-scale = 3
-```
 
 ### Useful/debugging repos for convenience
 Add following to `/etc/apt/sources.list`
