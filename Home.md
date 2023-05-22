@@ -86,6 +86,15 @@ The available space after installation of adaptation zip package is only 8gb. To
 5. `resize2fs /data/rootfs.img 32G` - resizes to 32gb obviously, you can change to the value from the first command from the size column
 6. Reboot to system
 
+### After install
+After succesful installation you might want to change password, turn on encryption, of course turn the mobile data on. You can find useful hacks and instructions in the following section.
+
+Also, I have a support channel in telegram (I'm sorry for telegram, but it seems people there are looking for this) - https://t.me/droidian_vayu
+
+And you can check out official support channel of the Droidian project in the telegram too - https://t.me/DroidianLinux
+
+But don't forget about issues here on github, it's much more convenient.
+
 I'm also making a list of better apps to use, it's small for now, but you can check it out [here](https://github.com/vacuumbeef/droidian-adaptation-vayu/wiki/Apps-list).
 
 # Fixes, hacks, useful stuff
