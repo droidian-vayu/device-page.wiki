@@ -93,6 +93,9 @@ Do the following:
 4. Edit the `/usr/share/applications/net.flyingpimonster.Camera.desktop` file.
 5. Change the `Exec=` line to `Exec=camera-pre-start`
 
+### Password change
+In terminal run `sudo passwd droidian`
+
 ### Waydroid
 Just install waydroid from repo, ```sudo apt install waydroid```
 
