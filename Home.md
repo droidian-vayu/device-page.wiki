@@ -95,6 +95,14 @@ Do the following:
 
 ### Password change
 In terminal run `sudo passwd droidian`
+
+### Changing ringtone
+You can manually place `.oga` audio files in
+
+`$HOME/.local/share/sounds/freedesktop/stereo/phone-incoming-call.oga`
+
+Or you can use my little [app](https://github.com/vacuumbeef/ringman) for it.
+
 ### Camera
 While camera works, it works only after you open, close, open again the Camera app. And it is in wrong orientation.
 
