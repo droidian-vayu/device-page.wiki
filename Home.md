@@ -93,7 +93,7 @@ Also, I have a support channel in telegram (I'm sorry for telegram, but it seems
 
 And you can check out official support channel of the Droidian project in the telegram too - https://t.me/DroidianLinux
 
-But don't forget about issues here on github, it's much more convenient.
+But don't forget about [issues](https://github.com/droidian-vayu/droidian-images/issues) here on github, it's much more convenient.
 
 I'm also making a list of better apps to use, it's small for now, but you can check it out [here](https://github.com/vacuumbeef/droidian-adaptation-vayu/wiki/Apps-list).
 
