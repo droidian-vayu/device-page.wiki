@@ -39,7 +39,7 @@ Expected:
 * [Unlocked bootloader](https://forum.xda-developers.com/t/guide-unlock-root-how-to-unlock-bootloader-flash-arrowos-v11-0-rom-and-root-xiaomi-poco-x3-pro.4267623/)
 * [TWRP](https://dl.twrp.me/vayu/) or maybe any other recovery capable of flashing zips.
 * Android 11 based rom
-* Installed fastboot
+* ADB (if you want to sideload) and fastboot
 
 Installation:
 
@@ -95,6 +95,63 @@ Do the following:
 
 ### Password change
 In terminal run `sudo passwd droidian`
+### Camera
+While camera works, it works only after you open, close, open again the Camera app. And it is in wrong orientation.
+
+As a workaround I suggest going my way for now. I made a little script that would start the camera, close it after 5 seconds and start again. It will do it only on the first run after every reboot. 
+
+Do the following:
+
+1. Download camera-pre-start from this repo - https://github.com/vacuumbeef/droidian-camera-pre-start/tree/main
+2. Make it executable (`chmod +x camera-pre-start)
+3. Place it somewhere in your $PATH (`echo $PATH` to see suitable directories)
+4. Edit the `/usr/share/applications/net.flyingpimonster.Camera.desktop` file.
+5. Change the `Exec=` line to `Exec=camera-pre-start`
+
+### SD card
+I haven't tested it myself, but a person told me it works.
+
+For being able to use sdcard, you should change the active SIM slot to the second.
+
+Edit `/etc/ofono/ril_subscription.conf`:
+
+Change this:
+```
+[ril_0]
+transport=binder:name=slot1
+name=slot1
+```
+to this
+```
+[ril_0]
+transport=binder:name=slot2
+name=slot2
+```
+Reboot and the sim would work in the second slot, so you can put your sdcard into the first one.
+
+### Get both SIM to work
+
+It is not very well tested, it worked but I don't know to what extend for now
+
+Edit `/etc/ofono/ril_subscription.conf`:
+
+Add the second [ril_X] section, it should look like this:
+
+```
+[ril_0]
+transport=binder:name=slot1
+name=slot1
+
+[ril_1]
+transport=binder:name=slot2
+name=slot2
+```
+
+### Full Disk Encryption
+It is supported on with rootfs fastboot-flashable image installation.
+
+Just go in the `Device encryption` app and turn it on. Beware, you will not be able to turn it off after that.
+
 
 ### Waydroid
 Just install waydroid from repo, ```sudo apt install waydroid```
@@ -106,7 +163,6 @@ Add this line in a file of every app you don't want to show in the app drawer:
 ```
 NoDisplay=True
 ```
-
 
 ### Flatpak
 To use flatpak with flathub, in terminal do:
