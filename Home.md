@@ -96,7 +96,9 @@ Run `sudo /usr/share/ofono/scripts/list-contexts`
 It will output details about your APN, which you should use to set up Mobile Data in the Settings app (Access Point Names). After that data should work within GUI. You may need to turn Mobile Data on and off, but usually you just need to wait a little. Right now after reboot you need to turn it off and on again. 
 
 ### Wider keyboard with comma on the main view
-I made slightly customized us and ru layouts for squeekboard.
+Soon the phosh keyboard will not depend on overall scaling, so maybe we can just wait a little.
+
+But anyway for now I made slightly customized us and ru layouts for squeekboard.
 It's a little wider than original, so it extends to the edges of the screen and also have comma key on the default view, so you don't need to switch to numbers to type it.
 
 To use it you need to download corresponding yaml file from this [repo](https://github.com/vacuumbeef/squeekboard-custom-layouts/tree/main).
