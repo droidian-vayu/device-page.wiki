@@ -45,6 +45,8 @@ Installation:
 3. Go to extracted directory from the downloaded image and run flash_all script - `./flash_all.sh` in linux (you may need to run it with sudo).
 4. Just wait till the process ends, the phone will reboot. The Droidian logo will appear for 2-3 seconds and disappear - wait and do not press anything until you see the lockscreen.
 
+This way the maximum available space on device is used for rootfs, so you will have as much space as you can.
+
 Alternatively the UBports installer can also be used to install Droidian. (Personally untested)
 
 ## Recovery-flashable zip way
@@ -85,6 +87,7 @@ The available space after installation of adaptation zip package is only 8gb. To
 4. `e2fsck -f /data/rootfs.img`
 5. `resize2fs /data/rootfs.img 32G` - resizes to 32gb obviously, you can change to the value from the first command from the size column
 6. Reboot to system
+
 ___
 ### After install
 After succesful installation you might want to change password, turn on encryption, of course turn the mobile data on. You can find useful hacks and instructions in the following section.
