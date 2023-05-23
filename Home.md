@@ -119,19 +119,6 @@ Put the yaml file into `~/.local/share/squeekboard/keyboards` and it will work i
 
 And you can make your own! It's amazingly simple.
 
-### Camera
-While camera works, it works only after you open, close, open again the Camera app. And it is in wrong orientation.
-
-As a workaround I suggest going my way for now. I made a little script that would start the camera, close it after 5 seconds and start again. It will do it only on the first run after every reboot. 
-
-Do the following:
-
-1. Download camera-pre-start from this repo - https://github.com/vacuumbeef/droidian-camera-pre-start/tree/main
-2. Make it executable (`chmod +x camera-pre-start)
-3. Place it somewhere in your $PATH (`echo $PATH` to see suitable directories)
-4. Edit the `/usr/share/applications/net.flyingpimonster.Camera.desktop` file.
-5. Change the `Exec=` line to `Exec=camera-pre-start`
-
 ### Password change
 In terminal run `sudo passwd droidian`
 
