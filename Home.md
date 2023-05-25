@@ -13,7 +13,7 @@
 | Dual SIM functionality        	| ✅✖️  	| Online charging                  	|  ✅ 	| Microphone          	|  ✅	|
 | Carrier info, signal strength 	|  ✅ 	| SD card detection and access     	|  ❔ 	| Volume control       	|  ✅ 	|
 | Data connection               	|  ✅ 	| RTC time                         	|  ✅ 	| Pin unlock           	|  ✅ 	|
-| Incoming, outgoing calls      	|  ✅✖️ 	| Shutdown / Reboot                	|  ✅ 	| ADB access          	|  ✖️✖️  	|
+| Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot                	|  ✅ 	| ADB access          	|  ✖️✖️  	|
 | MMS in, out                   	|  ❔ 	| Wireless External monitor        	|  ✖️✖️	| MTP access           	|  ✖️✖️  	|
 | SMS in, out                    	|  ✅ 	| Bluetooth                        	|  ✅ 	| WiFi			|  ✅	|
 | Change audio routings          	|  ✅	| Flight mode                      	|  ✅ 	| Hotspot		|  ❔	|
@@ -25,7 +25,6 @@
 - **❔** *Not tested.*
 - **✖️✖️** *Global issue.*
 
-**Audio and microphone in calls does not work for now.**
 
 # Installation guide
 
