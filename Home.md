@@ -196,7 +196,7 @@ Just install waydroid from repo, ```sudo apt install waydroid```
 To remove unwanted android apps from phosh app drawer, you can edit corresponding desktop files in ~/.local/share/applications/ directory.
 Add this line in a file of every app you don't want to show in the app drawer:
 ```
-NoDisplay=True
+NoDisplay=true
 ```
 
 ### Flatpak
