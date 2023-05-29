@@ -48,8 +48,6 @@ Installation:
 
 This way the maximum available space on device is used for rootfs, so you will have as much space as you can.
 
-Alternatively the UBports installer can also be used to install Droidian. (Personally untested)
-
 ## Recovery-flashable zip way
 Recovery flashable zipfiles support the addition of bundles, which allow to add functionality directly during the flashing process.
 
