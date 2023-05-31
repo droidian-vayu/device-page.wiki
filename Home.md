@@ -46,7 +46,7 @@ Installation:
 3. Go to extracted directory from the downloaded image and run flash_all script - `./flash_all.sh` in linux (you may need to run it with sudo).
 4. Just wait till the process ends, the phone will reboot. The Droidian logo will appear for 2-3 seconds and disappear - wait and do not press anything until you see the lockscreen.
 
-This way the maximum available space on device is used for rootfs, so you will have as much space as you can.
+This way the maximum available space on device is available.
 
 ## Recovery-flashable zip way
 Recovery flashable zipfiles support the addition of bundles, which allow to add functionality directly during the flashing process.
