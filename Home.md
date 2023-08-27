@@ -91,12 +91,6 @@ ___
 ### After install
 After succesful installation you might want to change password, turn on encryption, of course turn the mobile data on. You can find useful hacks and instructions in the following section.
 
-Also, I have a support group in telegram (I'm sorry for telegram, but it seems people there are looking for this) - https://t.me/droidian_vayu
-
-And you can check out official group of the Droidian project in the telegram too - https://t.me/DroidianLinux
-
-But don't forget about [issues](https://github.com/droidian-vayu/droidian-images/issues) here on github, it's much more convenient.
-
 I'm also making a list of better apps to use, it's small for now, but you can check it out [here](https://github.com/droidian-vayu/device-page/wiki/App-list).
 ___
 # Fixes, hacks, useful stuff
