@@ -180,35 +180,9 @@ It is supported on with rootfs fastboot-flashable image installation.
 Just go in the `Device encryption` app and turn it on. Beware, you will not be able to turn it off after that.
 
 
-### Waydroid
-Just install waydroid from repo, ```sudo apt install waydroid```
-
-[Official waydroid instructions](https://docs.waydro.id/)
-
-To remove unwanted android apps from phosh app drawer, you can edit corresponding desktop files in ~/.local/share/applications/ directory.
-Add this line in a file of every app you don't want to show in the app drawer:
-```
-NoDisplay=true
-```
-
 ### Flatpak
 To use flatpak with flathub, in terminal do:
 
 ```
 flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo && flatpak remote-add --user --if-not-exists kdeapps http://distribute.kde.org/kdeapps.flatpakrepo
-```
-
-Add the following to /etc/apt/sources.list
-```
-deb http://droidian-libhybris.repo.droidian.org/bullseye-flatpak/ bullseye main
-deb http://droidian-halium-wrappers.repo.droidian.org/bullseye-tls-padding-flatpak/ bullseye main
-```
-This will switch to using GPU accelerated flatpaks.
-
-### Useful/debugging repos for convenience
-Add following to `/etc/apt/sources.list`
-```
-deb http://droidian-stated.repo.droidian.org/bullseye-initial-implementation/ bullseye main
-deb http://droidian-libhybris.repo.droidian.org/bookworm-wayland-egl-displays/ bookworm main
-deb http://droidian-droidian-quirks.repo.droidian.org/bookworm-webkit-accel/ bookworm main
 ```
