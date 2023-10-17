@@ -41,7 +41,7 @@ Expected:
 
 Installation:
 
-1. Download and extract latest rootfs image - [droidian-UNOFFICIAL-phosh-phone-xiaomi_vayu-api30-arm64-nightly_XXXXXXX.zip](https://github.com/droidian-vayu/droidian-images/releases)
+1. Download and extract latest rootfs image - [droidian-UNOFFICIAL-phosh-phone-xiaomi_vayu-api30-arm64-nightly_XXXXXXX.zip](https://github.com/droidian-vayu/droidian-images/releases/tag/latest-release)
 2. Reboot your phone to fastbootd (not the regular fastboot, you will access fastbootD through "reload to fastboot" in TWRP)
 3. Go to extracted directory from the downloaded image and run flash_all script - `./flash_all.sh` in linux (you may need to run it with sudo).
 4. Just wait till the process ends, the phone will reboot. The Droidian logo will appear for 2-3 seconds and disappear - wait and do not press anything until you see the lockscreen.
