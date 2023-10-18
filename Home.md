@@ -2,22 +2,22 @@
 
 |                               	|    	|                                  	|    	|                      	|   	|
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
-| Manual brightnes              	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ✅  |
-| No reboot needed for 1 week     |  ❔	| Fingerprint reader  	            | ✅ | Waydroid		            |  ✅	|
-| Torchlight                    	|  ✅	| Boot into UI                     	|  ✅ 	| GPS                 	| ❔  	|
+| Manual brightnes              	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ✅	|
+| No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |  ✅  	| Waydroid		|  ✅	|
+| Torchlight                    	|  ✅	| Boot into UI                     	|  ✅ 	| GPS **               	|  ✅✖️ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback          	|  ✅ 	| Proximity           	|  ✅ 	|
 | Flashlight                    	|  ✅	| Anbox patches                    	|  ✅ 	| Rotation            	|  ✅ 	|
 | Photo                         	|  ✅	| AppArmor patches                 	|  ✅ 	| Touchscreen          	|  ✅ 	|
-| Video                         	|  ✅✖️	| Battery percentage               	|  ✅ 	| Earphones           	|  ✅	|
+| Video                         	|  ✅	| Battery percentage               	|  ✅ 	| Earphones           	|  ✅	|
 | Switching between cameras     	|  ✅	| Offline charging                 	|  ✅	| Loudspeaker          	|  ✅	|
 | Dual SIM functionality        	| ✅✖️  	| Online charging                  	|  ✅ 	| Microphone          	|  ✅	|
 | Carrier info, signal strength 	|  ✅ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
 | Data connection               	|  ✅ 	| RTC time                         	|  ✅ 	| Pin unlock           	|  ✅ 	|
-| Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot                	|  ✅ 	| ADB access          	|  ✖️✖️  	|
-| MMS in, out                   	|  ❔ 	| Wireless External monitor        	|  ✖️✖️	| MTP access           	|  ✖️✖️  	|
+| Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot                	|  ✅ 	| ADB access          	|  ✖️✖️ 	|
+| MMS in, out                   	|  ❔ 	| Wireless External monitor        	|  ✖️✖️	| MTP access           	|  ✅ 	|
 | SMS in, out                    	|  ✅ 	| Bluetooth                        	|  ✅ 	| WiFi			|  ✅	|
 | Change audio routings          	|  ✅	| Flight mode                      	|  ✅ 	| Hotspot		|  ❔	|
-| Voice in calls                	|  ✅ 	|
+| Voice in calls *               	|  ✅✖️ 	|
 
 - **✅** *Confirmed working.*
 - **✅✖️** *Working to some extent but with issues.*
@@ -25,6 +25,8 @@
 - **❔** *Not tested.*
 - **✖️✖️** *Global issue.*
 
+\* - Voice works in calls, but you can't change it's volume
+\** - GPS works in Waydroid (thought it may need to run GPSTest app from F-Droid to force it)
 
 # Installation guide
 
@@ -42,11 +44,9 @@ Expected:
 Installation:
 
 1. Download and extract latest rootfs image - [droidian-UNOFFICIAL-phosh-phone-xiaomi_vayu-api30-arm64-nightly_XXXXXXX.zip](https://github.com/droidian-vayu/droidian-images/releases/tag/latest-release)
-2. Reboot your phone to fastbootd (not the regular fastboot, you will access fastbootD through "reload to fastboot" in TWRP)
+2. Reboot your phone to fastbootd (not the regular fastboot, you can access fastbootD through "reload to fastboot" in TWRP)
 3. Go to extracted directory from the downloaded image and run flash_all script - `./flash_all.sh` in linux (you may need to run it with sudo).
-4. Just wait till the process ends, the phone will reboot. The Droidian logo will appear for 2-3 seconds and disappear - wait and do not press anything until you see the lockscreen.
-
-This way the maximum available space on device is available.
+4. Just wait till the process ends, the phone will reboot. The Droidian logo will appear for some time and disappear - wait and do not press anything until you see the lockscreen.
 
 ## Recovery-flashable zip way
 Recovery flashable zipfiles support the addition of bundles, which allow to add functionality directly during the flashing process.
@@ -56,9 +56,7 @@ Currently available bundles:
 * Devtools: Useful development tools for porters, not available in nightlies as they're embedded in the rootfs
 * Adaptation bundle: Device specific bundle (containing kernel, device-specific settings, etc)
 
-_**Keep in mind that it is still recommended to go the first way using fastboot-flashable image.**_
-
-**Do not use usb 3.0 ports for sideloading, it can lead to problems**
+_**Keep in mind that it is still recommended to go the first way using fastboot-flashable image. Also not supported way personally by me, can't help you if something does not work**_
 
 Expected:
 
@@ -91,12 +89,14 @@ ___
 ### After install
 After succesful installation you might want to change password, turn on encryption, of course turn the mobile data on. You can find useful hacks and instructions in the following section.
 
-I'm also making a list of better apps to use, it's small for now, but you can check it out [here](https://github.com/droidian-vayu/device-page/wiki/App-list).
 ___
-# Fixes, hacks, useful stuff
+# Useful info (also fixes, hacks) 
+
+### Password change
+In terminal run `sudo passwd droidian`
 
 ### Mobile Data
-Run `sudo /usr/share/ofono/scripts/list-contexts` 
+Run `sudo /usr/share/ofono/scripts/list-contexts` in terminal
 
 It will output details about your APN, which you should use to set up Mobile Data in the Settings app (Access Point Names). After that data should work within GUI. You may need to turn Mobile Data on and off, but usually you just need to wait a little. Right now after reboot you need to turn it off and on again. 
 
@@ -110,45 +110,19 @@ To use it you need to download corresponding yaml file from this [repo](https://
 
 Put the yaml file into `~/.local/share/squeekboard/keyboards` and it will work immediately. If you don't like it, just remove the file or rename it to something.
 
-And you can make your own! It's amazingly simple.
-
-### Password change
-In terminal run `sudo passwd droidian`
+And you can make your own layout! It's amazingly simple, just look into the file.
 
 ### Changing ringtone
-You can manually place `.oga` audio files in
-
-`$HOME/.local/share/sounds/freedesktop/stereo/phone-incoming-call.oga`
-
-Or you can use my little [app](https://github.com/vacuumbeef/ringman) for it.
-
-### Camera
-While camera works, it works only after you open, close, open again the Camera app. And it is in wrong orientation.
-
-As a workaround I suggest going my way for now. I made a little script that would start the camera, close it after 5 seconds and start again. It will do it only on the first run after every reboot. 
-
-Do the following:
-
-1. Download camera-pre-start from this repo - https://github.com/vacuumbeef/droidian-camera-pre-start/tree/main
-2. Make it executable (`chmod +x camera-pre-start)
-3. Place it somewhere in your $PATH (`echo $PATH` to see suitable directories)
-4. Edit the `/usr/share/applications/net.flyingpimonster.Camera.desktop` file.
-5. Change the `Exec=` line to `Exec=camera-pre-start`
+- Mobile Settings app -> Feedback
+- You can manually place `.oga` audio files in `$HOME/.local/share/sounds/freedesktop/stereo/phone-incoming-call.oga`
+- Or you can use my little [app](https://github.com/vacuumbeef/ringman) for it.
 
 ### SD card
-I haven't tested it myself, but a person told me it works.
 
-For being able to use sdcard, you should change the active SIM slot to the second.
+For being able to use sdcard, you should change the active SIM slot.
 
-Edit `/etc/ofono/ril_subscription.conf`:
+Edit `/etc/ofono/ril_subscription.conf`, change [ril_0] section like that:
 
-Change this:
-```
-[ril_0]
-transport=binder:name=slot1
-name=slot1
-```
-to this
 ```
 [ril_0]
 transport=binder:name=slot2
@@ -173,12 +147,6 @@ name=slot1
 transport=binder:name=slot2
 name=slot2
 ```
-
-### Full Disk Encryption
-It is supported on with rootfs fastboot-flashable image installation.
-
-Just go in the `Device encryption` app and turn it on. Beware, you will not be able to turn it off after that.
-
 
 ### Flatpak
 To use flatpak with flathub, in terminal do:
