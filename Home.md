@@ -64,6 +64,7 @@ _**Keep in mind that it is still recommended to go the first way using fastboot-
 
 Expected:
 
+* Android 11 firmware for Poco X3 Pro: https://xiaomifirmwareupdater.com/miui/vayu/stable/V12.5.9.0.RJUMIXM/
 * [Unlocked bootloader](https://forum.xda-developers.com/t/guide-unlock-root-how-to-unlock-bootloader-flash-arrowos-v11-0-rom-and-root-xiaomi-poco-x3-pro.4267623/)
 * [TWRP](https://dl.twrp.me/vayu/) or maybe any other recovery capable of flashing zips.
 * Android 11 based rom
