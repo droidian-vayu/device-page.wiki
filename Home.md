@@ -4,11 +4,11 @@
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
 | Manual brightnes              	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ✅	|
 | No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |  ✅  	| Waydroid		|  ✅	|
-| Torchlight                    	|  ✅	| Boot into UI                     	|  ✅ 	| GPS **               	|  ✅✖️ 	|
+| Torchlight                    	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               	|  ✅✖️ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback          	|  ✅ 	| Proximity           	|  ✅ 	|
 | Flashlight                    	|  ✅	| Anbox patches                    	|  ✅ 	| Rotation            	|  ✅ 	|
-| Photo                         	|  ✅	| AppArmor patches                 	|  ✅ 	| Touchscreen          	|  ✅ 	|
-| Video                         	|  ✅	| Battery percentage               	|  ✅ 	| Earphones           	|  ✅	|
+| Photo *                        	|  ✅✖️	| AppArmor patches                 	|  ✅ 	| Touchscreen          	|  ✅ 	|
+| Video *                        	|  ✅✖️	| Battery percentage               	|  ✅ 	| Earphones           	|  ✅	|
 | Switching between cameras     	|  ✅	| Offline charging                 	|  ✅	| Loudspeaker          	|  ✅	|
 | Dual SIM functionality        	| ✅✖️  	| Online charging                  	|  ✅ 	| Microphone          	|  ✅	|
 | Carrier info, signal strength 	|  ✅ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
@@ -17,7 +17,7 @@
 | MMS in, out                   	|  ❔ 	| Wireless External monitor        	|  ✖️✖️	| MTP access           	|  ✅ 	|
 | SMS in, out                    	|  ✅ 	| Bluetooth                        	|  ✅ 	| WiFi			|  ✅	|
 | Change audio routings          	|  ✅	| Flight mode                      	|  ✅ 	| Hotspot		|  ❔	|
-| Voice in calls *               	|  ✅✖️ 	|
+| Voice in calls **               	|  ✅✖️ 	|
 
 - **✅** *Confirmed working.*
 - **✅✖️** *Working to some extent but with issues.*
@@ -25,8 +25,9 @@
 - **❔** *Not tested.*
 - **✖️✖️** *Global issue.*
 
-\* - Voice works in calls, but you can't change it's volume
-\** - GPS works in Waydroid (thought it may need to run GPSTest app from F-Droid to force it)
+\* - Droidian camera may break. But you can use camera in waydroid, it should work.
+\** - Voice works in calls, but you can't change it's volume
+\*** - GPS works in Waydroid (thought it may need to run GPSTest app from F-Droid to force it)
 
 # Installation guide
 
