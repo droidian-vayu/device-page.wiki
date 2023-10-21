@@ -16,7 +16,7 @@
 | Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot                	|  ✅ 	| ADB access          	|  ✖️✖️ 	|
 | MMS in, out                   	|  ❔ 	| Wireless External monitor        	|  ✖️✖️	| MTP access           	|  ✅ 	|
 | SMS in, out                    	|  ✅ 	| Bluetooth                        	|  ✅ 	| WiFi			|  ✅	|
-| Change audio routings          	|  ✅	| Flight mode                      	|  ✅ 	| Hotspot		|  ❔	|
+| Change audio routings          	|  ✅	| Flight mode                      	|  ✅ 	| Hotspot		|  ✅	|
 | Voice in calls **               	|  ✅✖️ 	|
 
 - **✅** *Confirmed working.*
