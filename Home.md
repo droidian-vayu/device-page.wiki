@@ -4,7 +4,7 @@
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
 | Manual brightnes              	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ✅	|
 | No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |  ✅  	| Waydroid		|  ✅	|
-| Torchlight                    	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               	|  ✅✖️ 	|
+| Torchlight                    	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅✖️ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback          	|  ✅ 	| Proximity           	|  ✅ 	|
 | Flashlight                    	|  ✅	| Anbox patches                    	|  ✅ 	| Rotation            	|  ✅ 	|
 | Photo *                        	|  ✅✖️	| AppArmor patches                 	|  ✅ 	| Touchscreen          	|  ✅ 	|
@@ -134,24 +134,6 @@ transport=binder:name=slot2
 name=slot2
 ```
 Reboot and the sim would work in the second slot, so you can put your sdcard into the first one.
-
-### Get both SIM to work
-
-It is not very well tested, it worked but I don't know to what extend for now
-
-Edit `/etc/ofono/ril_subscription.conf`:
-
-Add the second [ril_X] section, it should look like this:
-
-```
-[ril_0]
-transport=binder:name=slot1
-name=slot1
-
-[ril_1]
-transport=binder:name=slot2
-name=slot2
-```
 
 ### Flatpak
 To use flatpak with flathub, in terminal do:
