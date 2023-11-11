@@ -105,7 +105,22 @@ Run `sudo /usr/share/ofono/scripts/list-contexts` in terminal
 
 It will output details about your APN, which you should use to set up Mobile Data in the Settings app (Access Point Names). After that data should work within GUI. You may need to turn Mobile Data on and off, but usually you just need to wait a little. Right now after reboot you need to turn it off and on again. 
 
+### Persistent scaling after reboots
+
+Edit the `/etc/phosh/phoc.ini` file
+
+```
+[output:HWCOMPOSER-1]
+scale = 3
+```
+- 3 = 300%
+- 2 = 200%
+- 1 = 100%
+
+You can change it to 2.75, or 2.743, basically any number you want.
+
 ### Wider keyboard with comma on the main view
+
 Soon the phosh keyboard will not depend on overall scaling, so maybe we can just wait a little.
 
 But anyway for now I made slightly customized us and ru layouts for squeekboard.
