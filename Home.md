@@ -33,7 +33,7 @@
 
 # Installation guide
 
-**Do not use usb 3.0 ports for sideloading, it can lead to problems**
+**Do not use usb 3.0 ports for flashing, it can lead to problems**
 
 **The default password is - 1234**
 
