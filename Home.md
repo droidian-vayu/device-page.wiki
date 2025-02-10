@@ -60,7 +60,7 @@ Currently available bundles:
 * Devtools: Useful development tools for porters, not available in nightlies as they're embedded in the rootfs
 * Adaptation bundle: Device specific bundle (containing kernel, device-specific settings, etc)
 
-_**Keep in mind that it is still recommended to go the first way using fastboot-flashable image. Also not supported way personally by me, can't help you if something does not work**_
+_**Keep in mind that it is still recommended to go the first way using fastboot-flashable image. Also not supported way by us, can't help you if something does not work**_
 
 Expected:
 
