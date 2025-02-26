@@ -101,13 +101,15 @@ ___
 In terminal run `sudo passwd droidian`
 
 ### Mobile Data
+If you have problems setting up APN in settings, you can try the following:
+
 Run `sudo /usr/share/ofono/scripts/list-contexts` in terminal
 
 It will output details about your APN, which you should use to set up Mobile Data in the Settings app (Access Point Names). After that data should work within GUI. You may need to turn Mobile Data on and off, but usually you just need to wait a little. Right now after reboot you need to turn it off and on again. 
 
 ### Persistent scaling after reboots
 
-Edit the `/etc/phosh/phoc.ini` file
+Edit the `scale` setting in the `/etc/phosh/phoc.ini` file
 
 ```
 [output:HWCOMPOSER-1]
@@ -121,9 +123,7 @@ You can change it to 2.75, or 2.743, basically any number you want.
 
 ### Wider keyboard with comma on the main view
 
-Soon the phosh keyboard will not depend on overall scaling, so maybe we can just wait a little.
-
-But anyway for now I made slightly customized us and ru layouts for squeekboard.
+There are slightly customized us and ru layouts for squeekboard.
 It's a little wider than original, so it extends to the edges of the screen and also have comma key on the default view, so you don't need to switch to numbers to type it.
 
 To use it you need to download corresponding yaml file from this [repo](https://github.com/vacuumbeef/squeekboard-custom-layouts/tree/main).
@@ -135,11 +135,11 @@ And you can make your own layout! It's amazingly simple, just look into the file
 ### Changing ringtone
 - Mobile Settings app -> Feedback
 - You can manually place `.oga` audio files in `$HOME/.local/share/sounds/freedesktop/stereo/phone-incoming-call.oga`
-- Or you can use my little [app](https://github.com/vacuumbeef/ringman) for it.
+- Or you can use this little [app](https://github.com/vacuumbeef/ringman) for it.
 
 ### SD card
 
-For being able to use sdcard, you should change the active SIM slot.
+To be able to use sdcard, you should change the active SIM slot.
 
 Edit `/etc/ofono/ril_subscription.conf`, change [ril_0] section like that:
 
