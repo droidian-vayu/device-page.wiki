@@ -8,16 +8,16 @@
 | Vibration                     	|  ✅ 	| Hardware video playback          	|  ❔ 	| Proximity           	|  ✅ 	|
 | Flashlight                    	|  ❔	| Anbox patches                    	|  ✅❔	| Rotation            	|  ✅ 	|
 | Photo *                        	|  ✅✖️	| AppArmor patches                 	|  ✅❔	| Touchscreen          	|  ✅ 	|
-| Video *                        	|  ✅✖️	| Battery percentage               	|  ✅ 	| Earphones           	|  ❔	|
+| Video *                        	|  ✅✖️	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ✅ 	|
 | Switching between cameras *    	|  ✅✖️	| Offline charging                 	|  ✅❔	| Loudspeaker          	|  ✅	|
-| Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅❔	| Microphone          	|  ✅	|
+| Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅❔	| Microphone(Built&Back)|  ✅	|
 | Carrier info, signal strength 	|  ❔ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
 | Data connection               	|  ❔ 	| RTC time                         	|  ❔ 	| Pin unlock           	|  ✅ 	|
 | Incoming, outgoing calls      	|  ❔ 	| Shutdown / Reboot (power=reboot)     	|  ✅ 	| ADB access          	|  ✖️✖️ 	|
 | MMS in, out                   	|  ❔ 	| Wireless External monitor        	|  ✖️✖️	| MTP access           	|  ❔ 	|
 | SMS in, out                    	|  ❔ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi			|  ✅	|
 | Change audio routings          	|  ❔	| Flight mode                      	|  ✅ 	| Hotspot		|  ✖️	|
-| Voice in calls **               	|  ❔ 	| NFC                                   |  ❔   |
+| Voice in calls **               	|  ❔ 	| NFC                                   |  ❔   | 
 
 - **✅** *Confirmed working.*
 - **✅✖️** *Working to some extent but with issues.*
