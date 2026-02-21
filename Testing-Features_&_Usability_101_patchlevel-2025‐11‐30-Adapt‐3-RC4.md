@@ -4,17 +4,17 @@
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
 | Manual brightnes (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
 | No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |  ✅  	| Waydroid		|  ✅	|
-| Torchlight (max ??)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ❔ 	|
+| Torchlight (max ??)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback          	|  ❔ 	| Proximity           	|  ✅ 	|
-| Flashlight                    	|  ❔	| Anbox patches                    	|  ✅❔	| Rotation            	|  ✅ 	|
-| Photo *                        	|  ✅✖️	| AppArmor patches                 	|  ✅❔	| Touchscreen          	|  ✅ 	|
+| Flashlight                    	|  ✅	| Anbox patches                    	|  ✅❔	| Rotation            	|  ✅ 	|
+| Photo *                        	|  ✅	| AppArmor patches                 	|  ✅❔	| Touchscreen          	|  ✅ 	|
 | Video *                        	|  ✅✖️	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ✅ 	|
 | Switching between cameras *    	|  ✅✖️	| Offline charging                 	|  ✅❔	| Loudspeaker          	|  ✅	|
 | Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅❔	| Microphone(Built&Back)|  ✅	|
 | Carrier info, signal strength 	|  ❔ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
 | Data connection               	|  ❔ 	| RTC time                         	|  ❔ 	| Pin unlock           	|  ✅ 	|
-| Incoming, outgoing calls      	|  ❔ 	| Shutdown / Reboot (power=reboot)     	|  ✅ 	| ADB access          	|  ✖️✖️ 	|
-| MMS in, out                   	|  ❔ 	| Wireless External monitor        	|  ✖️✖️	| MTP access           	|  ❔ 	|
+| Incoming, outgoing calls      	|  ❔ 	| Shutdown / Reboot (power=reboot)     	|  ✅ 	| ADB access          	|  ✖️✖️ |
+| MMS in, out                   	|  ❔ 	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
 | SMS in, out                    	|  ❔ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi			|  ✅	|
 | Change audio routings          	|  ❔	| Flight mode                      	|  ✅ 	| Hotspot		|  ✖️	|
 | Voice in calls **               	|  ❔ 	| NFC                                   |  ❔   | 
@@ -35,7 +35,7 @@ Need country wifi + BT
 Waydroid A13
 |                               	|    	|                                  	|    	| 
 |-------------------------------	|----	|----------------------------------	|----	|
-| Torchlight (max ??)                  	|  ✅	| GPS ***               |  ❔ 	|
+| Torchlight (max ??)                  	|  ✅	| GPS ***               |  ✅ 	|
 | Vibration                     	|  ❔ 	| Proximity           	|  ❔ 	|
 | Flashlight                    	|  ✅	| Rotation            	|  ❔ 	|
 | Photo                         	|  ✅	| NFC                   |  ❔   |
