@@ -4,7 +4,7 @@
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
 | Manual brightnes (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
 | No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |  ✅  	| Waydroid		|  ✅	|
-| Torchlight (max ??)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
+| Torchlight (495/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback          	|  ❔ 	| Proximity           	|  ✅ 	|
 | Flashlight                    	|  ✅	| Anbox patches                    	|  ✅❔	| Rotation            	|  ✅ 	|
 | Photo *                        	|  ✅	| AppArmor patches                 	|  ✅❔	| Touchscreen          	|  ✅ 	|
@@ -25,7 +25,11 @@
 - **❔** *Not tested.*
 - **✖️✖️** *Global issue.*
 
+NFC on Droidian seem to a global issue.
+
 /sys/class/backlight/backlight/brightness 
+
+/sys/class/leds/flashlight/brightness
 
 Need to install ssh
 
@@ -38,5 +42,5 @@ Waydroid A13
 | Torchlight (max ??)                  	|  ✅	| GPS ***               |  ✅ 	|
 | Vibration                     	|  ❔ 	| Proximity           	|  ❔ 	|
 | Flashlight                    	|  ✅	| Rotation            	|  ❔ 	|
-| Photo                         	|  ✅	| NFC                   |  ❔   |
+| Photo                         	|  ✅	| NFC                   |  ✅	|
 | Video                         	|  ✖️	|
