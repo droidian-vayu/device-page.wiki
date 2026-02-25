@@ -35,6 +35,8 @@ Need to install ssh
 
 Need country wifi + BT
 
+For 120Hz : wlr-randr --output HWCOMPOSER-1 --custom-mode 1080x2400@120
+
 
 Waydroid A13
 |                               	|    	|                                  	|    	| 
