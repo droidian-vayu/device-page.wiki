@@ -8,7 +8,7 @@
 | Vibration                     	|  ✅ 	| Hardware video playback          	|  ❔ 	| Proximity           	|  ✅ 	|
 | Flashlight                    	|  ✅	| Anbox patches                    	|  ✅❔	| Rotation            	|  ✅ 	|
 | Photo *                        	|  ✅	| AppArmor patches                 	|  ✅❔	| Touchscreen          	|  ✅ 	|
-| Video *                        	|  ✅✖️	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ✅ 	|
+| Video (2160p (4k)) Sw & Hw & Mic     	|  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ✅ 	|
 | Switching between cameras *    	|  ✅✖️	| Offline charging                 	|  ✅❔	| Loudspeaker          	|  ✅	|
 | Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅❔	| Microphone(Built&Back)|  ✅	|
 | Carrier info, signal strength 	|  ❔ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
