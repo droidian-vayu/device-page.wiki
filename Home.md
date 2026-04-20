@@ -161,4 +161,5 @@ flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flath
 To use the Droidian phone as an MTP Server (as a computer) and to become an host to accept a client Android or other phone.
 
 You have to install nautilus (the explorer, or other file explorer with MTP support) and libmtp-runtime :
+
 `sudo apt install nautilus libmtp-runtime`
