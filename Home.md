@@ -94,6 +94,10 @@ ___
 ### After install
 After succesful installation you might want to change password, turn on encryption, of course turn the mobile data on. You can find useful hacks and instructions in the following section.
 
+You need to install few more packages : 
+
+`sudo apt intall libdroid-hal-lights droidian-quirks-firefox-gpu`
+
 ___
 # Useful info (also fixes, hacks) 
 
@@ -141,12 +145,17 @@ And you can make your own layout! It's amazingly simple, just look into the file
 
 To be able to use sdcard, you should change the active SIM slot.
 
-Edit `/etc/ofono/ril_subscription.conf`, change [ril_0] section like that:
+The default sim card is the hybrid SDcard/SIM port : slot1 (the bigger) = hybrid sd/nano_sim & slot2 (the smaller) = nano sim only port.
+
+Edit `/etc/ofono/binder.conf`, change [Settings] and [slot2] section like that (remove or comment [slot1]):
 
 ```
-[ril_0]
-transport=binder:name=slot2
-name=slot2
+[Settings]
+ExpectSlots = slot2
+
+[slot2]
+path = /ril_0
+slot = 1
 ```
 Reboot and the sim would work in the second slot, so you can put your sdcard into the first one.
 
@@ -156,6 +165,39 @@ To use flatpak with flathub, in terminal do:
 ```
 flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo && flatpak remote-add --user --if-not-exists kdeapps http://distribute.kde.org/kdeapps.flatpakrepo
 ```
+
+### Camera issues on Droidian
+Some time the camera stay black or camera app can tell that they cannot access to cameras.
+
+We have a bug with the init process, so if it happen you only have to kill the process and it will restart and works.
+
+You can make a mini script for it.
+
+`killall camera_service`
+
+If it is ok, it stay ok until you start Waydroid (it could have a conflict)
+
+### Camera issues on Waydroid
+Some time, in Waydroid to, the camera stay black or camera app can tell that they cannot access to cameras. 
+
+It could have conflict between Droidian and Waydroid
+
+You only have to kill the process and it will restart and works.
+
+You can make a mini script for it.
+
+`killall cameraserver`
+
+
+### Camera recording (with audio) issues on Waydroid
+With Droidian Vendor we could record up to 1080p with Camera 1 api, and 4k with camera 2 api.
+
+Videos recording with sound is bugged due to a global Halium bug. C2 Codec don't works, so we need to force to use ACodec instead of CCodec.
+
+It is a one time config patch, on your waydroid_base.prop : 
+
+Edit the file : `sudo nano /var/lib/waydroid/waydroid_base.prop`
+Change `debug.stagefright.ccodec=1` by `debug.stagefright.ccodec=0` if `debug.stagefright.ccodec=1` don't exist, simply add : `debug.stagefright.ccodec=0`
 
 ### MTP-Server
 To use the Droidian phone as an MTP Server (as a computer) and to become an host to accept a client Android or other phone.
