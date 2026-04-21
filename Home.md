@@ -91,7 +91,7 @@ The available space after installation of adaptation zip package is only 8gb. To
 6. Reboot to system
 
 ___
-### After install
+## ❗ After install ❗
 After succesful installation you might want to change password, turn on encryption, of course turn the mobile data on. You can find useful hacks and instructions in the following section.
 
 You need to install few more packages : 
@@ -124,17 +124,6 @@ scale = 3
 - 1 = 100%
 
 You can change it to 2.75, or 2.743, basically any number you want.
-
-### Wider keyboard with comma on the main view
-
-There are slightly customized us and ru layouts for squeekboard.
-It's a little wider than original, so it extends to the edges of the screen and also have comma key on the default view, so you don't need to switch to numbers to type it.
-
-To use it you need to download corresponding yaml file from this [repo](https://github.com/vacuumbeef/squeekboard-custom-layouts/tree/main).
-
-Put the yaml file into `~/.local/share/squeekboard/keyboards` and it will work immediately. If you don't like it, just remove the file or rename it to something.
-
-And you can make your own layout! It's amazingly simple, just look into the file.
 
 ### Changing ringtone
 - Mobile Settings app -> Feedback
