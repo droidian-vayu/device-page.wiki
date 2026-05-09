@@ -37,11 +37,11 @@ Need country wifi + BT
 
 For 120Hz : wlr-randr --output HWCOMPOSER-1 --custom-mode 1080x2400@120
 
-For increasing mic level : 
-Info : we have us 2 mics in ADC1 and 3 channel.
-In lxc-attach android bash with Tymix : https://github.com/Dinodva/Tinymix-Binary-Installer-Magisk-Module/releases/tag/1.0
-./tinymix "ADC1 Volume" 20
-./tinymix "ADC3 Volume" 20
+For increasing mic level :  
+Info : we have us 2 mics in ADC1 and 3 channel.  
+In lxc-attach android bash with Tymix : https://github.com/Dinodva/Tinymix-Binary-Installer-Magisk-Module/releases/tag/1.0  
+`./tinymix "ADC1 Volume" 20`
+`./tinymix "ADC3 Volume" 20`  
 Default gain is 12. Now we put 20 (the highest) and it is immediate.
 
 
