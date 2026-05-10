@@ -44,8 +44,15 @@ In lxc-attach android bash with Tymix : https://github.com/Dinodva/Tinymix-Binar
 `./tinymix "ADC3 Volume" 20`  
 Default gain is 12. Now we put 20 (the highest) and it is immediate.
 
+For setting GPU Max frequency to the max (currently lock to the min in Droidian, but ok on UBT) :   
+With lxc-attach android bash   
+`cd /sys/devices/platform/soc/2c00000.qcom,kgsl-3d0/devfreq/2c00000.qcom,kgsl-3d0`   
+`echo 675000000 > min_freq`  
+To turn back the original frequency : echo `257000000 > min_freq`   
+So Vayu GPU is lock to 257MHz and the GPU max is 675MHz   
 
-Waydroid A13
+
+# Waydroid A13
 |                               	|    	|                                  	|    	| 
 |-------------------------------	|----	|----------------------------------	|----	|
 | Torchlight (max ??)                  	|  ✅	| GPS ***               |  ✅ 	|
