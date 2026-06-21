@@ -41,6 +41,9 @@ You have to download (boot and dtbo on computer, rootfs on the phone) :
 On gnome-disk, choose your new droidian-rootfs-test (15Gb Block device) on the left, click on the gear, choose "Restore Partition Image...", choose droidian-UNOFFICIAL-phosh-phone-xiaomi_vayu-api30-arm64-101_20260218_LV-rootfs.img (or .raw.img)  
 /!\ Be sure to choose the correct partition, normally the current Droidian partition can't be erased because it is lock by the system.  
 Validate, and your new Droidian is installed !  
+You need to extend/resize the filesystem (the img size is only about 4Go, we need to use all the 15Go of the volume):   
+`sudo resize2fs /dev/droidian/droidian-rootfs-test`   
+You can mount it with gnome disk and verify the free space, wuth gnome-disk or `df -h`   
 
 ## 5) Make a backup of boot and dtbo with recovery
 Reboot on recovery, you need an USB key or an SD Card (because the Droidian LVM is not mounted). Or you can mount the droidian-rootfs to /data to use it as internal storage (it works, but take more time to do it). 
