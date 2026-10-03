@@ -96,7 +96,7 @@ After succesful installation you might want to change password, turn on encrypti
 
 You need to install few more packages : 
 
-`sudo apt intall libdroid-hal-lights droidian-quirks-firefox-gpu`
+`sudo apt install libdroid-hal-lights droidian-quirks-firefox-gpu`
 
 ___
 # Useful info (also fixes, hacks) 
