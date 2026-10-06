@@ -11,16 +11,16 @@ Today we have 3 choices for Droidian on Vayu :
 |                               	|    	|                                  	|    	|                      	|   	|
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
 | Manual brightnes (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
-| No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |    	| Waydroid		|  ✅	|
+| No reboot needed for 1 week    	|  ✅	| Fingerprint reader  	                |  ❔  	| Waydroid		|  ✅	|
 | Torchlight (1/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
-| Vibration                     	|  ✅ 	| Hardware video playback          	|  ❔ 	| Proximity           	|   	|
+| Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|   	|
 | Flashlight                    	|  ✅	| Anbox patches                    	|  ✅❔	| Rotation            	|  ✅ 	|
 | Photo                         	|  ✅	| AppArmor patches                 	|  ✅❔	| Touchscreen          	|  ✅ 	|
-| Video (1080p) Sw & Hw & Mic     	|  	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|   	|
+| Video (1080p) Sw with mic & Hw no Mic	|  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|   	|
 | Switching between cameras     	|  ✅	| Offline charging                 	|  ✅❔	| Loudspeaker          	|  ✅	|
 | Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅❔	| Microphone(Built&Back)|  ✅	|
 | Carrier info, signal strength 	|  ❔ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
-| Data connection               	|  ❔ 	| RTC time                         	|  ❔ 	| Pin unlock           	|  ✅ 	|
+| Data connection               	|  ❔ 	| RTC time (only in RO)                	|  ✖️ 	| Pin unlock           	|  ✅ 	|
 | Incoming, outgoing calls      	|  ❔ 	| Shutdown / Reboot (power off=shutdown)|  ✅ 	| ADB access          	|  ✖️✖️ |
 | MMS in, out                   	|  ❔ 	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|   	|
 | SMS in, out                    	|  ❔ 	| Bluetooth (car ?)                    	|   	| WiFi (2.4GHz & 5GHz)  |  ✅	|
@@ -36,16 +36,17 @@ Today we have 3 choices for Droidian on Vayu :
 - **❔** *Not tested.*
 - **✖️✖️** *Global issue.*
 
-NFC on Droidian seem to a global issue.
-120Hz by default.
--> need : 70-vayu-fix-torch.rules + add android_camera group
-Output to speaker - Tests speakers works.
-HW video recording with sound need libaudioclient fix and droidmedia fix
-
-GPU max_freq 675MHz ok with patch
-GPU auto increase frequency NOT works by default. -> need to set min_freq 675MHz
-
-Change audio routings : not tested with calls app
+NFC on Droidian seem to a global issue.  
+120Hz by default.  
+-> need : 70-vayu-fix-torch.rules + add android_camera group  
+Output to speaker - Tests speakers works.  
+HW video recording with sound need libaudioclient fix and droidmedia fix but is not sufficient.  
+Video with sound 1080p Software with sound and Hardware (Droidian-camera v2) only without mic.  
+  
+GPU max_freq 675MHz ok with patch  
+GPU auto increase frequency NOT works by default. -> need to set min_freq 675MHz  
+  
+Change audio routings : not tested with calls app  
 
 ## Waydroid A13
 |                               	|    	|                                  	|    	| 
@@ -59,11 +60,11 @@ Change audio routings : not tested with calls app
 | Gyroscope                       	|  ✅	| Magnetic field        |  ✅	|
 | GPU Support (glmark2 test)           	|  ✅	|                       |  	|
 
-Video recording with hardware encoding with Waydroid : qcom.encoder.avc h264 + HEVC (h265) - 1080p max @camera1 api - 4k max @camera2 api 
-Video recording with mic on OpenCamera need disable ccodec (debug.stagefright.ccodec=0 in /var/lib/waydroid/waydroid_base.prop and /var/lib/waydroid/waydroid.prop) 
-NFC A13 : android.hardware.nfc.* /var/lib/waydroid/host-permissions/ + ...
-Some sensors need to be filtered (UBT seem to did it on Vayu)
-GPU auto increase frequency works by default.
-GPU max_freq 675MHz ok with patch
-
-Update 101 - 2025-11-30 : ok 
+Video recording with hardware encoding with Waydroid : qcom.encoder.avc h264 + HEVC (h265) - 1080p max @camera1 api - 4k max @camera2 api  
+Video recording with mic on OpenCamera need disable ccodec (debug.stagefright.ccodec=0 in /var/lib/waydroid/waydroid_base.prop and /var/lib/waydroid/waydroid.prop)  
+NFC A13 : android.hardware.nfc.* /var/lib/waydroid/host-permissions/ + ...  
+Some sensors need to be filtered (UBT seem to did it on Vayu)  
+GPU auto increase frequency works by default.  
+GPU max_freq 675MHz ok with patch  
+  
+Update 101 - 2025-11-30 : ok   
