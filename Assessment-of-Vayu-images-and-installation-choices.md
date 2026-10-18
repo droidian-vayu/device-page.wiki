@@ -16,7 +16,7 @@ Today we have 3 choices for Droidian on Vayu :
 | Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
 | Flashlight                    	|  ✅	| Anbox patches                    	|  ✅❔	| Rotation            	|  ✅ 	|
 | Photo                         	|  ✅	| AppArmor patches                 	|  ✅❔	| Touchscreen          	|  ✅ 	|
-| Video (1080p) Sw with mic & Hw no Mic	|  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|   	|
+| Video (1080p) Sw with mic & Hw no Mic	|  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ✅ 	|
 | Switching between cameras     	|  ✅	| Offline charging                 	|  ✅❔	| Loudspeaker          	|  ✅	|
 | Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅❔	| Microphone(Built&Back)|  ✅	|
 | Carrier info, signal strength 	|  ✅ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
