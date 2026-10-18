@@ -13,21 +13,21 @@ Today we have 3 choices for Droidian on Vayu :
 | Manual brightnes (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
 | No reboot needed for 1 week    	|  ✅	| Fingerprint reader  	                |  ❔  	| Waydroid		|  ✅	|
 | Torchlight (1/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
-| Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|   	|
+| Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
 | Flashlight                    	|  ✅	| Anbox patches                    	|  ✅❔	| Rotation            	|  ✅ 	|
 | Photo                         	|  ✅	| AppArmor patches                 	|  ✅❔	| Touchscreen          	|  ✅ 	|
 | Video (1080p) Sw with mic & Hw no Mic	|  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|   	|
 | Switching between cameras     	|  ✅	| Offline charging                 	|  ✅❔	| Loudspeaker          	|  ✅	|
 | Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅❔	| Microphone(Built&Back)|  ✅	|
-| Carrier info, signal strength 	|  ❔ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
-| Data connection               	|  ❔ 	| RTC time (only in RO)                	|  ✖️ 	| Pin unlock           	|  ✅ 	|
-| Incoming, outgoing calls      	|  ❔ 	| Shutdown / Reboot (power off=shutdown)|  ✅ 	| ADB access          	|  ✖️✖️ |
-| MMS in, out                   	|  ❔ 	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|   	|
-| SMS in, out                    	|  ❔ 	| Bluetooth (car ?)                    	|   	| WiFi (2.4GHz & 5GHz)  |  ✅	|
+| Carrier info, signal strength 	|  ✅ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
+| Data connection (4G ok)              	|  ✅ 	| RTC time (only in RO)                	|  ✖️ 	| Pin unlock           	|  ✅ 	|
+| Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot (power off=shutdown)|  ✅ 	| ADB access          	|  ✖️✖️ |
+| MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
+| SMS in, out                    	|  ✅ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi (2.4GHz & 5GHz)  |  ✅	|
 | Change audio routings         	|  ✅	| GPU Support (Max_freq:585MHz)        	|  ✅ 	| Hotspot		|  ✖️	|
-| Voice in calls **               	|  ❔ 	| NFC                                   |  ❔   | Flight mode           |  	|
-| Volume control in calls            	|  ❔ 	| Hardware video playback (Only with Qt)|  ✅   | Boot into UI          |  ✅	|
-| Double touch to wake            	|  ❔ 	| MTP Network                           |       | Notification LED      |  ❔	|
+| Voice in calls **               	|  ✅ 	| NFC                                   |  ❔   | Flight mode           |  ✅	|
+| Volume control in calls            	|  ✖️ 	| Hardware video playback (Only with Qt)|  ✅   | Boot into UI          |  ✅	|
+| Double touch to wake            	|  ✅ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
 | FM radio                      	|  ❔ 	|
 
 - **✅** *Confirmed working.*
@@ -36,17 +36,24 @@ Today we have 3 choices for Droidian on Vayu :
 - **❔** *Not tested.*
 - **✖️✖️** *Global issue.*
 
+** : Voice is audible but at maximal  
+  
 NFC on Droidian seem to a global issue.  
 120Hz by default.  
--> need : 70-vayu-fix-torch.rules + add android_camera group  
+Sound not linear.  
 Output to speaker - Tests speakers works.  
 HW video recording with sound need libaudioclient fix and droidmedia fix but is not sufficient.  
 Video with sound 1080p Software with sound and Hardware (Droidian-camera v2) only without mic.  
   
+BUG with proximity sensor during call 
+Can't change volume during call : voice_send_vol_step_cmd: DSP returned error[ADSP_EFAILED]
+
+-> need : 70-vayu-fix-torch.rules + add android_camera group 
 GPU max_freq 675MHz ok with patch  
 GPU auto increase frequency NOT works by default. -> need to set min_freq 675MHz  
+Mics routing not correct, solve with mixer_paths_overlay_static.xml - Mic volume increase and correct for me. 
   
-Change audio routings : not tested with calls app  
+Change audio routing : not with calls app  
 
 ## Waydroid A13
 |                               	|    	|                                  	|    	| 
