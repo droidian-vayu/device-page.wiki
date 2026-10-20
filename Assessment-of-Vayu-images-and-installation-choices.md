@@ -1,9 +1,9 @@
 Today we have 3 choices for Droidian on Vayu : 
 1. Conventional, more stable and tested but with less features : Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor
 2. The replacement of Droidian/Sailfish vendor by MIUI 12.5.9.0 : Droidian 101 + kernel 4.14-190 + MIUI 12.5.9.0 Vendor
-3. The new kernel with MIUI 12.5.9.0 vendor : Droidian 101 + kernel LTS 4.14-355 + MIUI 12.5.9.0 Vendor + New adapatations
+3. The new kernel with MIUI 12.5.9.0 vendor : Droidian 101 + kernel LTS 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations
 
-# Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor
+# Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (Option : 1)
 [Latest satble](https://github.com/droidian-vayu/droidian-images/releases/tag/Latest) : 20251024 - Oct 24, 2025
 
 ## Features & Usability
@@ -24,10 +24,10 @@ Today we have 3 choices for Droidian on Vayu :
 | Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot (power off=shutdown)|  ✅ 	| ADB access          	|  ✖️✖️ |
 | MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
 | SMS in, out                    	|  ✅ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi (2.4GHz & 5GHz)  |  ✅	|
-| Change audio routings         	|  ✅	| GPU Support (Max_freq:585MHz)        	|  ✅ 	| Hotspot		|  ✖️	|
+| Change audio routings         	|  ✅	| GPU Support (Max_freq:585MHz->675MHz)	|  ✅ 	| Hotspot		|  ✖️	|
 | Voice in calls **               	|  ✅ 	| NFC                                   |  ❔   | Flight mode           |  ✅	|
-| Volume control in calls            	|  ✖️ 	| Hardware video playback (Only with Qt)|  ✅   | Boot into UI          |  ✅	|
-| Double touch to wake            	|  ✅ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
+| Volume control in calls            	|  ✖️ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
+| Double touch to wake            	|  ✅ 	|
 | FM radio                      	|  ❔ 	|
 
 - **✅** *Confirmed working.*
@@ -45,7 +45,7 @@ Output to speaker - Tests speakers works.
 HW video recording with sound need libaudioclient fix and droidmedia fix but is not sufficient.  
 Video with sound 1080p Software with sound and Hardware (Droidian-camera v2) only without mic.  
   
-BUG with proximity sensor during call 
+BUG with proximity sensor during call or when the phone ring.  
 Can't change volume during call : voice_send_vol_step_cmd: DSP returned error[ADSP_EFAILED]
 
 -> need : 70-vayu-fix-torch.rules + add android_camera group 
@@ -75,3 +75,83 @@ GPU auto increase frequency works by default.
 GPU max_freq 675MHz ok with patch  
   
 Update 101 - 2025-11-30 : ok   
+
+# Droidian 101 + kernel 4.14-190 + Miui 12.5.9 Vendor (Option : 2)
+[Latest satble](https://github.com/droidian-vayu/droidian-images/releases/tag/Latest) : 20251024 - Oct 24, 2025
+
+## Features & Usability
+
+|                               	|    	|                                  	|    	|                      	|   	|
+|-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
+| Manual brightnes (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ❔ 	| Automatic brightness  |  ❔	|
+| No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |  ❔  	| Waydroid		|  ✅	|
+| Torchlight (1/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ❔ 	|
+| Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ❔ 	|
+| Flashlight                    	|  ✅	| Anbox patches                    	|  ❔❔	| Rotation            	|  ❔ 	|
+| Photo                         	|  ✅	| AppArmor patches                 	|  ❔❔	| Touchscreen          	|  ✅ 	|
+| Video (4k) Sw with mic & Hw no Mic	|  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ❔ 	|
+| Switching between cameras     	|  ✅	| Offline charging                 	|  ❔❔	| Loudspeaker          	|  ❔	|
+| Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ❔❔	| Microphone(Built&Back)|  ❔	|
+| Carrier info, signal strength 	|  ❔ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ❔ 	|
+| Data connection (4G ok)              	|  ❔ 	| RTC time (only in RO)                	|  ✖️ 	| Pin unlock           	|  ❔ 	|
+| Incoming, outgoing calls      	|  ❔ 	| Shutdown / Reboot (power off=reboot)  |  ✅ 	| ADB access          	|  ✖️✖️ |
+| MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ❔ 	|
+| SMS in, out                    	|  ❔ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi (2.4GHz & 5GHz)  |  ✅	|
+| Change audio routings         	|  ❔	| GPU Support (Max_freq:675MHz)        	|  ❔ 	| Hotspot		|  ✖️	|
+| Voice in calls **               	|  ❔ 	| NFC                                   |  ❔   | Flight mode           |  ❔	|
+| Volume control in calls            	|  ❔ 	| USB Network                           |  ❔   | Notification LED      |  ❔	|
+| Double touch to wake            	|  ✅ 	|
+| FM radio                      	|  ❔ 	|
+
+- **✅** *Confirmed working.*
+- **✅✖️** *Working to some extent but with issues.*
+- **✖️** *Not Working.*
+- **❔** *Not tested.*
+- **✖️✖️** *Global issue.*
+
+NFC on Droidian seem to a global issue.  
+60Hz by default.  
+Sound not linear.  
+Output to speaker - Tests speakers works.  
+HW video recording with sound need libaudioclient fix and droidmedia fix but is not sufficient.  
+Video with sound 4k Software with sound and Hardware (Droidian-camera v2) only without mic.  
+
+Need /usr/lib/droid-vendor-overlay/etc/audio/audio_policy_configuration.xml for sound.
+
+-> need : 70-vayu-fix-torch.rules + add android_camera group <<<< to test
+GPU max_freq 675MHz ok WITHOUT patch  
+GPU auto increase frequency NOT works by default. -> need to set min_freq 675MHz 
+
+
+# Droidian 101 + kernel LTS 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations (Option : 3)
+
+
+## Features & Usability
+
+|                               	|    	|                                  	|    	|                      	|   	|
+|-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
+| Manual brightnes (max 4095/4095)     	|  ❔ 	| Battery lifetime > 24h from 100% 	|  ❔ 	| Automatic brightness  |  ❔	|
+| No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |  ❔  	| Waydroid		|  ❔	|
+| Torchlight (1/?)                  	|  ❔	| Boot into UI                     	|  ❔ 	| GPS ***               |  ❔ 	|
+| Vibration                     	|  ❔ 	| Hardware video playback (only with Qt)|  ❔ 	| Proximity           	|  ❔ 	|
+| Flashlight                    	|  ❔	| Anbox patches                    	|  ❔❔	| Rotation            	|  ❔ 	|
+| Photo                         	|  ❔	| AppArmor patches                 	|  ❔❔	| Touchscreen          	|  ❔ 	|
+| Video (1080p) Sw with mic & Hw no Mic	|  ❔	| Battery percentage               	|  ❔ 	| Earphones (Jack)     	|  ❔ 	|
+| Switching between cameras     	|  ❔	| Offline charging                 	|  ❔❔	| Loudspeaker          	|  ❔	|
+| Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ❔❔	| Microphone(Built&Back)|  ❔	|
+| Carrier info, signal strength 	|  ❔ 	| SD card detection and access     	|  ❔ 	| Volume control       	|  ❔ 	|
+| Data connection (4G ok)              	|  ❔ 	| RTC time (only in RO)                	|  ✖️ 	| Pin unlock           	|  ❔ 	|
+| Incoming, outgoing calls      	|  ❔ 	| Shutdown / Reboot (power off=shutdown)|  ❔ 	| ADB access          	|  ✖️✖️ |
+| MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ❔ 	|
+| SMS in, out                    	|  ❔ 	| Bluetooth (car ?)                    	|  ❔ 	| WiFi (2.4GHz & 5GHz)  |  ❔	|
+| Change audio routings         	|  ❔	| GPU Support (Max_freq:675MHz)        	|  ❔ 	| Hotspot		|  ✖️	|
+| Voice in calls **               	|  ❔ 	| NFC                                   |  ❔   | Flight mode           |  ❔	|
+| Volume control in calls            	|  ❔ 	| Hardware video playback (Only with Qt)|  ❔   | Boot into UI          |  ❔	|
+| Double touch to wake            	|  ❔ 	| USB Network                           |  ❔   | Notification LED      |  ❔	|
+| FM radio                      	|  ❔ 	|
+
+- **✅** *Confirmed working.*
+- **✅✖️** *Working to some extent but with issues.*
+- **✖️** *Not Working.*
+- **❔** *Not tested.*
+- **✖️✖️** *Global issue.*
