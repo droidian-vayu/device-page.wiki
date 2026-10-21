@@ -130,14 +130,20 @@ Change audio routing : yes with Droidian and only head or hand-free mode with ca
 ## Waydroid A13
 |                               	|    	|                                  	|    	| 
 |-------------------------------	|----	|----------------------------------	|----	|
-| Torchlight (max ??)                  	|  ❔	| GPS                   |  ❔ 	|
-| Vibration                     	|  ❔ 	| Proximity           	|  ❔ 	|
-| Flashlight                    	|  ❔	| Rotation            	|  ❔ 	|
-| Photo                         	|  ❔	| NFC                   |  ❔	|
-| Video (1080p + mic) hw - 4k cam2api 	|  ❔	| Microphone            |  ❔	|
-| Compass                       	|  ❔	| Accelerometer         |  ❔	|
-| Gyroscope                       	|  ❔	| Magnetic field        |  ❔	|
-| GPU Support (glmark2 test)           	|  ❔	|                       |  	|
+| Torchlight (max ??)                  	|  ✅	| GPS                   |  ❔ 	|
+| Vibration                     	|  ❔ 	| Proximity           	|  ✅ 	|
+| Flashlight                    	|  ✅	| Rotation            	|  ✅ 	|
+| Photo                         	|  ✅	| NFC                   |  ✅	|
+| Video (4k + mic) hw (cam_api 1 & 2) 	|  ✅	| Microphone            |  ✅	|
+| Compass                       	|  ✅	| Accelerometer         |  ✖️	|
+| Gyroscope                       	|  ✅	| Magnetic field        |  ✅	|
+| GPU Support (glmark2 test)           	|  ✅	|                       |  	|
+
+Some sensors need to be filtered (UBT seem to did it on Vayu)  
+
+Video recording with hardware encoding with Waydroid : qcom.encoder.avc h264 + HEVC (h265) - 4k max @camera1 api - 4k max @camera2 api  
+Video recording with mic on OpenCamera need disable ccodec (debug.stagefright.ccodec=0 in /var/lib/waydroid/waydroid_base.prop and /var/lib/waydroid/waydroid.prop)  
+Need wiki lxc waydroid add for mic
 
 # Droidian 101 + kernel LTS 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations (Option : 3)
 
