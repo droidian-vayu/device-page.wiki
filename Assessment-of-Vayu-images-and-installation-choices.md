@@ -85,21 +85,21 @@ Update 101 - 2025-11-30 : ok
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
 | Manual brightnes (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
 | No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |  ❔  	| Waydroid		|  ✅	|
-| Torchlight (1/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ❔ 	|
+| Torchlight (1/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
 | Flashlight                    	|  ✅	| Anbox patches                    	|  ❔❔	| Rotation            	|  ✅ 	|
 | Photo                         	|  ✅	| AppArmor patches                 	|  ❔❔	| Touchscreen          	|  ✅ 	|
-| Video (4k) Sw with mic & Hw no Mic	|  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ❔ 	|
+| Video (4k) Sw & Hw with Mic	        |  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ✅ 	|
 | Switching between cameras     	|  ✅	| Offline charging                 	|  ❔❔	| Loudspeaker          	|  ✅	|
-| Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ❔❔	| Microphone(Built&Back)|  ❔	|
+| Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅❔	| Microphone(Built&Back)|  ✅	|
 | Carrier info, signal strength 	|  ✅ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
 | Data connection (4G ok)              	|  ✅ 	| RTC time (only in RO)                	|  ✖️ 	| Pin unlock           	|  ✅ 	|
 | Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot (power off=reboot)  |  ✅ 	| ADB access          	|  ✖️✖️ |
-| MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ❔ 	|
+| MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
 | SMS in, out                    	|  ✅ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi (2.4GHz & 5GHz)  |  ✅	|
-| Change audio routings         	|  ❔	| GPU Support (Max_freq:675MHz)        	|  ❔ 	| Hotspot		|  ✖️	|
+| Change audio routings         	|  ✅	| GPU Support (Max_freq:675MHz)        	|  ✅ 	| Hotspot		|  ✖️	|
 | Voice in calls **               	|  ✅❔	| NFC                                   |  ❔   | Flight mode           |  ✅	|
-| Volume control in calls            	|  ✅ 	| USB Network                           |  ❔   | Notification LED      |  ❔	|
+| Volume control in calls            	|  ✅ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
 | Double touch to wake            	|  ✅ 	|
 | FM radio                      	|  ❔ 	|
 
@@ -115,18 +115,26 @@ NFC on Droidian seem to a global issue.
 60Hz by default.  
 Sound not linear.  
 Output to speaker - Tests speakers works.  
-HW video recording with sound need libaudioclient fix and droidmedia fix but is not sufficient.  
-Video with sound 4k Software with sound and Hardware (Droidian-camera v2) only without mic.  
+HW video recording with sound need libaudioclient fix and droidmedia fix.  
+Video with sound 4k Software and Hardware (Droidian-camera v2) WITH mic.  
 
 Need /usr/lib/droid-vendor-overlay/etc/audio/audio_policy_configuration.xml for sound.
 
--> need : 70-vayu-fix-torch.rules + add android_camera group <<<< to test
+-> need : 70-vayu-fix-torch.rules + add android_camera group
 GPU max_freq 675MHz ok WITHOUT patch  
 GPU auto increase frequency NOT works by default. -> need to set min_freq 675MHz 
 
 Change audio routing : yes with Droidian and only head or hand-free mode with calls app
 ???? Mics routing not correct, solve with mixer_paths_overlay_static.xml - Mic volume increase and correct for me. 
 
+Sometime qcom video library (when we recording video in HW mode) have a PID > 65535 (limit for 32bits) and we see on logcat :  
+`libc    : Limited by the size of pthread_mutex_t, 32 bit bionic libc only accepts pid <= 65535, but current pid is xxx`  
+A solution is to limit the PID number to 65535, but it is a limitation for the OS, so Droidian can't have more than 65535 process.   
+`echo 'kernel.pid_max=65535' | sudo tee /etc/sysctl.d/99-haliul-compat.conf`  
+`sudo sysctl --system`  
+Because Halium use /system/bin/camera_service (32bits binary)
+Waydroid use /system/bin/cameraserver (64bits binary)   
+  
 ## Waydroid A13
 |                               	|    	|                                  	|    	| 
 |-------------------------------	|----	|----------------------------------	|----	|
