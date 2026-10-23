@@ -125,7 +125,9 @@ GPU max_freq 675MHz ok WITHOUT patch
 GPU auto increase frequency NOT works by default. -> need to set min_freq 675MHz 
 
 Change audio routing : yes with Droidian and only head or hand-free mode with calls app
-???? Mics routing not correct, solve with mixer_paths_overlay_static.xml - Mic volume increase and correct for me. 
+Mics routing not correct, solve with mixer_paths_overlay_static.xml - Mic volume increased and correct for me.  
+Mic can be mute during call in head and free hand mode.  
+Volume can be changed during call in head and free hand mode. The firsts step don't works due to not linear curve.
 
 Sometime qcom video library (when we recording video in HW mode) have a PID > 65535 (limit for 32bits) and we see on logcat :  
 `libc    : Limited by the size of pthread_mutex_t, 32 bit bionic libc only accepts pid <= 65535, but current pid is xxx`  
