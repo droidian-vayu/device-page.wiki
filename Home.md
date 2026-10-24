@@ -154,6 +154,11 @@ To use flatpak with flathub, in terminal do:
 ```
 flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo && flatpak remote-add --user --if-not-exists kdeapps http://distribute.kde.org/kdeapps.flatpakrepo
 ```
+### Change language
+Language changing is impossible due to new Debian rules, so we need to change it as before :  
+Edit : `/usr/share/dbus-1/system.d/systemd-localed-read-only.conf`   
+Comment the line : `<!--                <deny send_destination="org.freedesktop.locale1" send_interface="org.freedesktop.locale1" send_member="SetLocale"/> -->`   
+Reload dbus : `sudo systemctl reload dbus`
 
 ### Camera issues on Droidian
 Some time the camera stay black or camera app can tell that they cannot access to cameras.
