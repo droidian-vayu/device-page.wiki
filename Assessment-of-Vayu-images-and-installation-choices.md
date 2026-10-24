@@ -11,7 +11,7 @@ Today we have 3 choices for Droidian on Vayu :
 |                               	|    	|                                  	|    	|                      	|   	|
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
 | Manual brightnes (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
-| No reboot needed for 1 week    	|  ✅	| Fingerprint reader  	                |  ❔  	| Waydroid		|  ✅	|
+| No reboot needed for 1 week    	|  ✅	| Fingerprint reader  	                |  ✅  	| Waydroid		|  ✅	|
 | Torchlight (1/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
 | Flashlight                    	|  ✅	| Anbox patches                    	|  ✅❔	| Rotation            	|  ✅ 	|
@@ -84,7 +84,7 @@ Update 101 - 2025-11-30 : ok
 |                               	|    	|                                  	|    	|                      	|   	|
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
 | Manual brightnes (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
-| No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |  ❔  	| Waydroid		|  ✅	|
+| No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |  ✖️  	| Waydroid		|  ✅	|
 | Torchlight (1/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
 | Flashlight                    	|  ✅	| Anbox patches                    	|  ❔❔	| Rotation            	|  ✅ 	|
