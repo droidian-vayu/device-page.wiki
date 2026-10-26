@@ -199,3 +199,7 @@ To use the Droidian phone as an MTP Server (as a computer) and to become an host
 You have to install nautilus (the explorer, or other file explorer with MTP support) and libmtp-runtime :
 
 `sudo apt install nautilus libmtp-runtime`
+
+### SSH access Over USB networking
+`sudo apt install droidian-quirks-devtools adaptation-hybris-devtools openssh-server`  
+`ssh droidian@10.15.19.82`
