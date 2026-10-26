@@ -98,7 +98,7 @@ Update 101 - 2025-11-30 : ok
 | MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
 | SMS in, out                    	|  ✅ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi (2.4GHz & 5GHz)  |  ✅	|
 | Change audio routings         	|  ✅	| GPU Support (Max_freq:675MHz)        	|  ✅ 	| Hotspot		|  ✖️	|
-| Voice in calls **               	|  ✅❔	| NFC                                   |  ❔   | Flight mode           |  ✅	|
+| Voice in calls                	|  ✅❔	| NFC                                   |  ❔   | Flight mode           |  ✅	|
 | Volume control in calls            	|  ✅ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
 | Double touch to wake            	|  ✅ 	|
 | FM radio                      	|  ❔ 	|
@@ -177,7 +177,7 @@ Need wiki lxc waydroid add for mic
 | MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
 | SMS in, out                    	|  ✅ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi (2.4GHz & 5GHz)  |  ✅	|
 | Change audio routings         	|  ✅	| GPU Support (Max_freq:675MHz)        	|  ✅ 	| Hotspot		|  ✅	|
-| Voice in calls **               	|  ✅ 	| NFC                                   |  ❔   | Flight mode           |  ✅	|
+| Voice in calls                	|  ✅ 	| NFC                                   |  ❔   | Flight mode           |  ✅	|
 | Volume control in calls            	|  ✅ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
 | Double touch to wake            	|  ✅ 	|
 | FM radio                      	|  ❔ 	|
@@ -209,9 +209,16 @@ Volume can be changed during call in head and free hand mode. The firsts step do
 |-------------------------------	|----	|----------------------------------	|----	|
 | Torchlight (max ??)                  	|  ✅	| GPS                   |  ❔ 	|
 | Vibration                     	|  ❔ 	| Proximity           	|  ✅ 	|
-| Flashlight                    	|  ❔	| Rotation            	|  ✅ 	|
-| Photo                         	|  ❔	| NFC                   |  ✅	|
-| Video (1080p + mic) hw - 4k cam2api 	|  ❔	| Microphone            |  ❔	|
+| Flashlight                    	|  ✅	| Rotation            	|  ✅ 	|
+| Photo                         	|  ✅	| NFC                   |  ✅	|
+| Video (1080p + mic) hw - 4k cam2api 	|  ✅	| Microphone            |  ✅	|
 | Compass                       	|  ✅	| Accelerometer         |  ✖️	|
 | Gyroscope                       	|  ✅	| Magnetic field        |  ✅	|
 | GPU Support (glmark2 test)           	|  ✅	| Light sensor          |  ✅	|
+
+
+Some sensors need to be filtered (UBT seem to did it on Vayu)  
+
+Video recording with hardware encoding with Waydroid : qcom.encoder.avc h264 + HEVC (h265) - 4k max @camera1 api - 4k max @camera2 api  
+Video recording with mic on OpenCamera need disable ccodec (debug.stagefright.ccodec=0 in /var/lib/waydroid/waydroid_base.prop and /var/lib/waydroid/waydroid.prop)  
+Need wiki lxc waydroid add for photo and video
