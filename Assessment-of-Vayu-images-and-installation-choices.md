@@ -115,7 +115,7 @@ NFC on Droidian seem to a global issue.
 60Hz by default.  
 Sound not linear.  
 Output to speaker - Tests speakers works.  
-HW video recording with sound need libaudioclient fix and droidmedia fix.  
+HW video recording with sound need libaudioclient fix and droidmedia fix +  sudo chmod 666 /dev/socket/micshm.   
 Video with sound 4k Software and Hardware (Droidian-camera v2) WITH mic.  
 
 Need /usr/lib/droid-vendor-overlay/etc/audio/audio_policy_configuration.xml for sound.
@@ -162,24 +162,24 @@ Need wiki lxc waydroid add for mic
 
 |                               	|    	|                                  	|    	|                      	|   	|
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
-| Manual brightnes (max 4095/4095)     	|  ❔ 	| Battery lifetime > 24h from 100% 	|  ❔ 	| Automatic brightness  |  ❔	|
-| No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |  ❔  	| Waydroid		|  ❔	|
-| Torchlight (1/?)                  	|  ❔	| Boot into UI                     	|  ❔ 	| GPS ***               |  ❔ 	|
-| Vibration                     	|  ❔ 	| Hardware video playback (only with Qt)|  ❔ 	| Proximity           	|  ❔ 	|
-| Flashlight                    	|  ❔	| Anbox patches                    	|  ❔❔	| Rotation            	|  ❔ 	|
-| Photo                         	|  ❔	| AppArmor patches                 	|  ❔❔	| Touchscreen          	|  ❔ 	|
-| Video (1080p) Sw with mic & Hw no Mic	|  ❔	| Battery percentage               	|  ❔ 	| Earphones (Jack)     	|  ❔ 	|
-| Switching between cameras     	|  ❔	| Offline charging                 	|  ❔❔	| Loudspeaker          	|  ❔	|
-| Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ❔❔	| Microphone(Built&Back)|  ❔	|
-| Carrier info, signal strength 	|  ❔ 	| SD card detection and access     	|  ❔ 	| Volume control       	|  ❔ 	|
-| Data connection (4G ok)              	|  ❔ 	| RTC time (only in RO)                	|  ✖️ 	| Pin unlock           	|  ❔ 	|
-| Incoming, outgoing calls      	|  ❔ 	| Shutdown / Reboot (power off=shutdown)|  ❔ 	| ADB access          	|  ✖️✖️ |
-| MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ❔ 	|
-| SMS in, out                    	|  ❔ 	| Bluetooth (car ?)                    	|  ❔ 	| WiFi (2.4GHz & 5GHz)  |  ❔	|
-| Change audio routings         	|  ❔	| GPU Support (Max_freq:675MHz)        	|  ❔ 	| Hotspot		|  ✖️	|
-| Voice in calls **               	|  ❔ 	| NFC                                   |  ❔   | Flight mode           |  ❔	|
-| Volume control in calls            	|  ❔ 	| Hardware video playback (Only with Qt)|  ❔   | Boot into UI          |  ❔	|
-| Double touch to wake            	|  ❔ 	| USB Network                           |  ❔   | Notification LED      |  ❔	|
+| Manual brightnes (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
+| No reboot needed for 1 week    	|  ✅	| Fingerprint reader  	                |  ✅❔	| Waydroid		|  ✅	|
+| Torchlight (495/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ❔ 	|
+| Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
+| Flashlight                    	|  ✅	| Anbox patches                    	|  ❔❔	| Rotation            	|  ✅ 	|
+| Photo                         	|  ✅	| AppArmor patches                 	|  ❔❔	| Touchscreen          	|  ✅ 	|
+| Video (4k) Sw & Hw with Mic		|  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ✅ 	|
+| Switching between cameras     	|  ✅	| Offline charging                 	|  ❔❔	| Loudspeaker          	|  ✅	|
+| Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ❔❔	| Microphone(Built&Back)|  ✅	|
+| Carrier info, signal strength 	|  ✅ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
+| Data connection (4G ok)              	|  ✅ 	| RTC time (only in RO)                	|  ✖️ 	| Pin unlock           	|  ✅ 	|
+| Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot (power off=shutdown)|  ✅ 	| ADB access          	|  ✖️✖️ |
+| MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
+| SMS in, out                    	|  ✅ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi (2.4GHz & 5GHz)  |  ✅	|
+| Change audio routings         	|  ✅	| GPU Support (Max_freq:675MHz)        	|  ✅ 	| Hotspot		|  ✅	|
+| Voice in calls **               	|  ✅ 	| NFC                                   |  ❔   | Flight mode           |  ✅	|
+| Volume control in calls            	|  ✅ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
+| Double touch to wake            	|  ✅ 	|
 | FM radio                      	|  ❔ 	|
 
 - **✅** *Confirmed working.*
@@ -188,15 +188,30 @@ Need wiki lxc waydroid add for mic
 - **❔** *Not tested.*
 - **✖️✖️** *Global issue.*  
 
+NFC on Droidian seem to a global issue.  
+60Hz by default.  
+Sound not linear.  
+Output to speaker - Tests speakers works. 
+
+GPU max_freq 675MHz ok WITHOUT patch  
+GPU auto increase frequency NOT works by default. -> need to set min_freq 675MHz
+
+Need  sudo chmod 666 /dev/socket/micshm
+
+Change audio routing : yes with Droidian and only head or hand-free mode with calls app
+Mics routing not correct, solve with mixer_paths_overlay_static.xml - Mic volume increased and correct for me.  
+Mic can be mute during call in head and free hand mode.  
+Volume can be changed during call in head and free hand mode. The firsts step don't works due to not linear curve.
+
 
 ## Waydroid A13
 |                               	|    	|                                  	|    	| 
 |-------------------------------	|----	|----------------------------------	|----	|
-| Torchlight (max ??)                  	|  ❔	| GPS                   |  ❔ 	|
-| Vibration                     	|  ❔ 	| Proximity           	|  ❔ 	|
-| Flashlight                    	|  ❔	| Rotation            	|  ❔ 	|
-| Photo                         	|  ❔	| NFC                   |  ❔	|
+| Torchlight (max ??)                  	|  ✅	| GPS                   |  ❔ 	|
+| Vibration                     	|  ❔ 	| Proximity           	|  ✅ 	|
+| Flashlight                    	|  ❔	| Rotation            	|  ✅ 	|
+| Photo                         	|  ❔	| NFC                   |  ✅	|
 | Video (1080p + mic) hw - 4k cam2api 	|  ❔	| Microphone            |  ❔	|
-| Compass                       	|  ❔	| Accelerometer         |  ❔	|
-| Gyroscope                       	|  ❔	| Magnetic field        |  ❔	|
-| GPU Support (glmark2 test)           	|  ❔	|                       |  	|
+| Compass                       	|  ✅	| Accelerometer         |  ✖️	|
+| Gyroscope                       	|  ✅	| Magnetic field        |  ✅	|
+| GPU Support (glmark2 test)           	|  ✅	| Light sensor          |  ✅	|
