@@ -42,18 +42,19 @@ NFC on Droidian seem to a global issue.
 120Hz by default.  
 Sound not linear.  
 Output to speaker - Tests speakers works.  
-HW video recording with sound need libaudioclient fix and droidmedia fix but is not sufficient.  
-Video with sound 1080p Software with sound and Hardware (Droidian-camera v2) only without mic.  
+Change audio routing : yes with Droidian and only head or hand-free mode with calls app
   
 BUG with proximity sensor during call or when the phone ring.  
 Can't change volume during call : voice_send_vol_step_cmd: DSP returned error[ADSP_EFAILED]
 
+### Already included in adaptation vayu :  
 -> need : 70-vayu-fix-torch.rules + add android_camera group 
 GPU max_freq 675MHz ok with patch  
 GPU auto increase frequency NOT works by default. -> need to set min_freq 675MHz  
 Mics routing not correct, solve with mixer_paths_overlay_static.xml - Mic volume increase and correct for me. 
   
-Change audio routing : yes with Droidian and only head or hand-free mode with calls app   
+HW video recording with sound need libaudioclient fix and droidmedia fix but is not sufficient.  
+Video with sound 1080p Software with sound and Hardware (Droidian-camera v2) only without mic.   
 
 ## Waydroid A13
 |                               	|    	|                                  	|    	| 
@@ -98,7 +99,7 @@ Update 101 - 2025-11-30 : ok
 | MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
 | SMS in, out                    	|  ✅ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi (2.4GHz & 5GHz)  |  ✅	|
 | Change audio routings         	|  ✅	| GPU Support (Max_freq:675MHz)        	|  ✅ 	| Hotspot		|  ✖️	|
-| Voice in calls                	|  ✅❔	| NFC                                   |  ❔   | Flight mode           |  ✅	|
+| Voice in calls **               	|  ✅❔	| NFC                                   |  ❔   | Flight mode           |  ✅	|
 | Volume control in calls            	|  ✅ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
 | Double touch to wake            	|  ✅ 	|
 | FM radio                      	|  ❔ 	|
@@ -115,20 +116,25 @@ NFC on Droidian seem to a global issue.
 60Hz by default.  
 Sound not linear.  
 Output to speaker - Tests speakers works.  
-HW video recording with sound need libaudioclient fix and droidmedia fix +  sudo chmod 666 /dev/socket/micshm.   
-Video with sound 4k Software and Hardware (Droidian-camera v2) WITH mic.  
-
+  
+Change audio routing : yes with Droidian and only head or hand-free mode with calls app
+  
+Mic can be mute during call in head and free hand mode.  
+Volume can be changed during call in head and free hand mode. The firsts step don't works due to not linear curve.  
+  
+### Already included in adaptation vayu + adaptation Miui :  
 Need /usr/lib/droid-vendor-overlay/etc/audio/audio_policy_configuration.xml for sound.
 
 -> need : 70-vayu-fix-torch.rules + add android_camera group
 GPU max_freq 675MHz ok WITHOUT patch  
 GPU auto increase frequency NOT works by default. -> need to set min_freq 675MHz 
+  
+HW video recording with sound need libaudioclient fix and droidmedia fix +  sudo chmod 666 /dev/socket/micshm.   
+Video with sound 4k Software and Hardware (Droidian-camera v2) WITH mic.
 
-Change audio routing : yes with Droidian and only head or hand-free mode with calls app
 Mics routing not correct, solve with mixer_paths_overlay_static.xml - Mic volume increased and correct for me.  
-Mic can be mute during call in head and free hand mode.  
-Volume can be changed during call in head and free hand mode. The firsts step don't works due to not linear curve.
-
+  
+### Unsolved
 Sometime qcom video library (when we recording video in HW mode) have a PID > 65535 (limit for 32bits) and we see on logcat :  
 `libc    : Limited by the size of pthread_mutex_t, 32 bit bionic libc only accepts pid <= 65535, but current pid is xxx`  
 A solution is to limit the PID number to 65535, but it is a limitation for the OS, so Droidian can't have more than 65535 process.   
