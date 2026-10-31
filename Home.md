@@ -208,7 +208,8 @@ You have to install nautilus (the explorer, or other file explorer with MTP supp
 By default the device can be wake-up with doubletap on the screen, it is possible to disable it :   
 `sudo nano /usr/lib/systemd/user/doubletapdisable.service`
 copy :   
-`[Unit]
+```
+[Unit]
 Description=Disable DT2W
 
 [Service]
@@ -216,7 +217,8 @@ Type=oneshot
 ExecStart=/bin/sh -c 'echo 0 > /sys/touchpanel/double_tap'
 
 [Install]
-WantedBy=multi-user.target`
+WantedBy=multi-user.target
+```
 Save with CTRL + X + yes   
-Enable the service : `sudo systemctl enable /usr/lib/systemd/user/doubletapdisable.service`
-Thanks to [le-jacob](https://github.com/le-jacob/jades-vayu-droidian-tweaks/blob/main/display-tweaks/doubletap/doubletapdisable.service)
+Enable the service : `sudo systemctl enable /usr/lib/systemd/user/doubletapdisable.service`   
+Thanks to [le-jacob](https://github.com/le-jacob/jades-vayu-droidian-tweaks/blob/main/display-tweaks/doubletap/doubletapdisable.service)   
