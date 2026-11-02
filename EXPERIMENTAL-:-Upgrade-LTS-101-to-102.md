@@ -7,6 +7,9 @@ It need to make droidian-apex-manager with a correction.
 ## Upgrade Droidian 101  
 `sudo apt upgrade`   
   
+## Install SSH  
+`sudo apt install droidian-quirks-devtools adaptation-hybris-devtools openssh-server`  
+  
 ## Put 102 sources  
 `sudo nano /etc/apt/apt.conf.d/90-droidian-snapshot`   
 Add one line : `Acquire::Droidian::Version "102";`  
