@@ -1,0 +1,69 @@
+⚠️ This is experimental and tested only one time. ⚠️  
+Always keep Wi-Fi on, because after reboot GUI will no longer work.  
+It need to make droidian-apex-manager with a correction.  
+   
+## Download and install Droidian 101 LTS Vayu  
+[LTS releases](https://github.com/droidian-xiaomi-vayu-lts/droidian-images/releases). Tested with Droidian 101 (patchlevel 2025-11-30 Adapt-3 RC4) 
+## Upgrade Droidian 101  
+`sudo apt upgrade`   
+  
+## Put 102 sources  
+`sudo nano /etc/apt/apt.conf.d/90-droidian-snapshot`   
+Add one line : `Acquire::Droidian::Version "102";`  
+`sudo apt update`  
+
+## Upgrade with Software application
+I think it is better with the update system of Software application. I used it.  
+Go to updates and press the refresh button, and press download or install.  
+It will download all news paquackages and reboot to install it during boot, and reboot again.  
+Now the system is 102 and GUI is broken (due to Halium).  
+
+## Check failed services :  
+`systemctl --failed`  
+You should have lxc@android.service and lvm  
+  
+## Solve LVM :  
+`sudo systemctl edit lvm2-monitor.service`   
+add :  
+`[Unit]`  
+`After=systemd-tmpfiles-setup.service`  
+reload :  
+`sudo systemctl daemon-reload`  
+  
+## Solve lxc@android.service :  
+### Packages need :  
+`sudo apt install build-essential zlib1g-dev debhelper python3 dpkg-dev git cmake pkg-config`  
+  
+### git clone :  
+```
+mkdir droidian-apex-manager
+cd droidian-apex-manager/  
+git clone https://github.com/iverbovoy/droidian-apex-manager.git
+git switch getprop-default
+git branch
+```
+You may have :  
+```
+  droidian
+* getprop-default
+```
+`git status`  
+you may have :  
+```
+On branch getprop-default
+Your branch is up to date with 'origin/getprop-default'.
+
+nothing to commit, working tree clean
+```
+  
+### make and install : 
+``` 
+make
+sudo make install
+```
+   
+## reboot and test :  
+`systemctl --failed`   
+You should have no result and the phone will boot GUI. 
+   
+Have fun !   
