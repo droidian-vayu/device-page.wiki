@@ -104,6 +104,8 @@ ___
 ### Password change
 In terminal run `sudo passwd droidian`
 
+If you need to change the keyring password after changing the user password you can use the app Passwords and Keys (package `seahorse`), sometimes this is not done automatically. With a mouse connected you can right-click the Login keyring and change password from the right click menu, it is not possible using touch only.
+
 ### Mobile Data
 If you have problems setting up APN in settings, you can try the following:
 
