@@ -222,3 +222,9 @@ WantedBy=multi-user.target
 Save with CTRL + X + yes   
 Enable the service : `sudo systemctl enable /usr/lib/systemd/user/doubletapdisable.service`   
 Thanks to [le-jacob](https://github.com/le-jacob/jades-vayu-droidian-tweaks/blob/main/display-tweaks/doubletap/doubletapdisable.service)   
+
+It is also possible to disable wake by doubletap using only Settings app (thanks to [cbeau](https://forum.droidian.org/t/how-to-disable-screen-wake-on-double-tap/71)):
+
+First enable the settings option: `gsettings set org.droidian.MobileSettings touchpanel-double-tap-available true`
+
+Now you can disable dt2w in Settings/Display and that's it, our port doesn't use dt2w.service so we don't need to mask it.
