@@ -97,6 +97,11 @@ After succesful installation you might want to change password, turn on encrypti
 You need to install few more packages : 
 
 `sudo apt install libdroid-hal-lights droidian-quirks-firefox-gpu`
+   
+Phoc have some random bugs, that not been solved in Droidian repo, so you could install the corrected one :   
+`wget https://github.com/droidian-vayu/droidian-phoc/releases/download/latest/phoc_0.47.0-1.git20261106162237.87a8083.next.phosh.0.47_arm64.deb`
+`sudo dpkg -i phoc_0.47.0-1.git20261106162237.87a8083.next.phosh.0.47_arm64.deb`   
+It is on us git and build by git.   
 
 ___
 # Useful info (also fixes, hacks) 
