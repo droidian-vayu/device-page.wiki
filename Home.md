@@ -252,3 +252,17 @@ It is also possible to disable wake by doubletap using only Settings app (thanks
 First enable the settings option: `gsettings set org.droidian.MobileSettings touchpanel-double-tap-available true`
 
 Now you can disable dt2w in Settings/Display and that's it, our port doesn't use dt2w.service so we don't need to mask it.
+
+### GPS
+
+GPS is known to be finnicky, it works best in Waydroid.
+
+You need to set location on in Settings, then in Waydroid you can force a lock using GPSTest (installable from Fdroid store).
+
+If you still get a missing or inaccurate lock you can activate Droidian's geoclue agent to improve accuracy: 
+```
+sudo mmcli -m any --location-enable-gps-nmea --location-enable-gps-raw && /usr/libexec/geoclue-2.0/demos/agent &!
+``` 
+(the `&!` at the end is necessary, if omitted you won't be able to leave the terminal without killing the geoclue agent).
+
+After running the command above reopen Waydroid and GPSTest.
