@@ -1,6 +1,6 @@
 Today we have 3 choices for Droidian on Vayu : 
 1. Conventional, more stable and tested but with less features : Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (this is the default at the moment)
-2. The replacement of Droidian/Sailfish vendor by MIUI 12.5.9.0 : Droidian 101 + kernel 4.14-190 + MIUI 12.5.9.0 Vendor
+2. The replacement of Droidian/Sailfish vendor with MIUI 12.5.9.0 : Droidian 101 + kernel 4.14-190 + MIUI 12.5.9.0 Vendor
 3. The new kernel with MIUI 12.5.9.0 vendor : Droidian 101 + kernel LTS 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations
 
 # Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (Option : 1)
@@ -24,7 +24,7 @@ Today we have 3 choices for Droidian on Vayu :
 | Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot (power off=shutdown)|  ✅ 	| ADB access          	|  ✖️✖️ |
 | MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
 | SMS in, out                    	|  ✅ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi (2.4GHz & 5GHz)  |  ✅	|
-| Change audio routings         	|  ✅	| GPU Support (Max_freq:585MHz->675MHz)	|  ✅ 	| Hotspot		|  ✖️	|
+| Change audio routing          	|  ✅	| GPU Support (Max_freq:585MHz->675MHz)	|  ✅ 	| Hotspot		|  ✖️	|
 | Voice in calls **               	|  ✅ 	| NFC                                   |  ❔   | Flight mode           |  ✅	|
 | Volume control in calls            	|  ✖️ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
 | Double touch to wake            	|  ✅ 	|
@@ -36,24 +36,24 @@ Today we have 3 choices for Droidian on Vayu :
 - **❔** *Not tested.*
 - **✖️✖️** *Global issue.*
 
-** : Voice is audible but at maximal  
+** : Voice is audible but at maximum level
   
-NFC on Droidian seem to a global issue.  
+NFC on Droidian seems to a global issue.  
 120Hz by default.  
 Sound not linear.  
-Output to speaker - Tests speakers works.  
+Output to speaker - speaker test works.  
 Change audio routing : yes with Droidian and only head or hand-free mode with calls app
   
-BUG with proximity sensor during call or when the phone ring.  
+BUG with proximity sensor during call or when the phone rings.  
 Can't change volume during call : voice_send_vol_step_cmd: DSP returned error[ADSP_EFAILED]
 
 ### Already included in adaptation vayu :  
--> need : 70-vayu-fix-torch.rules + add android_camera group 
+-> needed : 70-vayu-fix-torch.rules + add android_camera group 
 GPU max_freq 675MHz ok with patch  
-GPU auto increase frequency NOT works by default. -> need to set min_freq 675MHz  
-Mics routing not correct, solve with mixer_paths_overlay_static.xml - Mic volume increase and correct for me. 
+GPU auto increase frequency does NOT work by default. -> you need to set min_freq 675MHz  
+Mics routing is not correct, solve with mixer_paths_overlay_static.xml - Mic volume increase is correct for me. 
   
-HW video recording with sound need libaudioclient fix and droidmedia fix but is not sufficient.  
+HW video recording with sound needs libaudioclient fix and droidmedia fix but is not sufficient.  
 Video with sound 1080p Software with sound and Hardware (Droidian-camera v2) only without mic.   
 
 ## Waydroid A13
@@ -69,9 +69,9 @@ Video with sound 1080p Software with sound and Hardware (Droidian-camera v2) onl
 | GPU Support (glmark2 test)           	|  ✅	|                       |  	|
 
 Video recording with hardware encoding with Waydroid : qcom.encoder.avc h264 + HEVC (h265) - 1080p max @camera1 api - 4k max @camera2 api  
-Video recording with mic on OpenCamera need disable ccodec (debug.stagefright.ccodec=0 in /var/lib/waydroid/waydroid_base.prop and /var/lib/waydroid/waydroid.prop)  
+Video recording with mic on OpenCamera needs ccodec disabled (debug.stagefright.ccodec=0 in /var/lib/waydroid/waydroid_base.prop and /var/lib/waydroid/waydroid.prop)  
 NFC A13 : android.hardware.nfc.* /var/lib/waydroid/host-permissions/ + ...  
-Some sensors need to be filtered (UBT seem to did it on Vayu)  
+Some sensors need to be filtered (UBT seems to do it on Vayu)  
 GPU auto increase frequency works by default.  
 GPU max_freq 675MHz ok with patch  
   
@@ -102,7 +102,7 @@ This is the default install, just follow the instructions at the [wiki home](htt
 | Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot (power off=reboot)  |  ✅ 	| ADB access          	|  ✖️✖️ |
 | MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
 | SMS in, out                    	|  ✅ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi (2.4GHz & 5GHz)  |  ✅	|
-| Change audio routings         	|  ✅	| GPU Support (Max_freq:675MHz)        	|  ✅ 	| Hotspot		|  ✖️	|
+| Change audio routing          	|  ✅	| GPU Support (Max_freq:675MHz)        	|  ✅ 	| Hotspot		|  ✖️	|
 | Voice in calls **               	|  ✅❔	| NFC                                   |  ❔   | Flight mode           |  ✅	|
 | Volume control in calls            	|  ✅ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
 | Double touch to wake            	|  ✅ 	|
@@ -114,38 +114,38 @@ This is the default install, just follow the instructions at the [wiki home](htt
 - **❔** *Not tested.*
 - **✖️✖️** *Global issue.*
 
-** : Voice level can be change but the lower step not works (pulseaudio-modules-droid-modern issue) (non linear curve).     
+** : Voice level can be changed but the lower steps don't work (pulseaudio-modules-droid-modern issue) (non linear curve).     
   
-NFC on Droidian seem to a global issue.  
+NFC on Droidian seems to a global issue.  
 60Hz by default.  
 Sound not linear.  
-Output to speaker - Tests speakers works.  
+Output to speaker - speaker test works.  
   
 Change audio routing : yes with Droidian and only head or hand-free mode with calls app
   
-Mic can be mute during call in head and free hand mode.  
-Volume can be changed during call in head and free hand mode. The firsts step don't works due to not linear curve.  
+Mic can be muted during call in head and free hand mode.  
+Volume can be changed during call in head and free hand mode. The first steps don't work due to non linear curve.  
   
 ### Already included in adaptation vayu + adaptation Miui :  
-Need /usr/lib/droid-vendor-overlay/etc/audio/audio_policy_configuration.xml for sound.
+/usr/lib/droid-vendor-overlay/etc/audio/audio_policy_configuration.xml for sound.
 
--> need : 70-vayu-fix-torch.rules + add android_camera group
+-> needed : 70-vayu-fix-torch.rules + add android_camera group
 GPU max_freq 675MHz ok WITHOUT patch  
-GPU auto increase frequency NOT works by default. -> need to set min_freq 675MHz 
+GPU auto increase frequency does NOT work by default. -> need to set min_freq 675MHz 
   
-HW video recording with sound need libaudioclient fix and droidmedia fix +  sudo chmod 666 /dev/socket/micshm.   
+HW video recording with sound needs libaudioclient fix and droidmedia fix +  sudo chmod 666 /dev/socket/micshm.   
 Video with sound 4k Software and Hardware (Droidian-camera v2) WITH mic.
 
 Mics routing not correct, solve with mixer_paths_overlay_static.xml - Mic volume increased and correct for me.  
   
 ### Unsolved
-Sometime qcom video library (when we recording video in HW mode) have a PID > 65535 (limit for 32bits) and we see on logcat :  
+Sometimes qcom video library (when we recording video in HW mode) has a PID > 65535 (limit for 32bits) and we see on logcat :  
 `libc    : Limited by the size of pthread_mutex_t, 32 bit bionic libc only accepts pid <= 65535, but current pid is xxx`  
 A solution is to limit the PID number to 65535, but it is a limitation for the OS, so Droidian can't have more than 65535 process.   
-`echo 'kernel.pid_max=65535' | sudo tee /etc/sysctl.d/99-haliul-compat.conf`  
+`echo 'kernel.pid_max=65535' | sudo tee /etc/sysctl.d/99-halium-compat.conf`  
 `sudo sysctl --system`  
-Because Halium use /system/bin/camera_service (32bits binary)
-Waydroid use /system/bin/cameraserver (64bits binary)   
+Because Halium uses /system/bin/camera_service (32bits binary)
+Waydroid uses /system/bin/cameraserver (64bits binary)   
   
 ## Waydroid A13
 |                               	|    	|                                  	|    	| 
@@ -159,10 +159,10 @@ Waydroid use /system/bin/cameraserver (64bits binary)
 | Gyroscope                       	|  ✅	| Magnetic field        |  ✅	|
 | GPU Support (glmark2 test)           	|  ✅	|                       |  	|
 
-Some sensors need to be filtered (UBT seem to did it on Vayu)  
+Some sensors need to be filtered (UBT seems to do it on Vayu)  
 
 Video recording with hardware encoding with Waydroid : qcom.encoder.avc h264 + HEVC (h265) - 4k max @camera1 api - 4k max @camera2 api  
-Video recording with mic on OpenCamera need disable ccodec (debug.stagefright.ccodec=0 in /var/lib/waydroid/waydroid_base.prop and /var/lib/waydroid/waydroid.prop)  
+Video recording with mic on OpenCamera needs ccodec disabled (debug.stagefright.ccodec=0 in /var/lib/waydroid/waydroid_base.prop and /var/lib/waydroid/waydroid.prop)  
 Need wiki lxc waydroid add for mic
 
 ## Installation
@@ -197,7 +197,7 @@ After installation you will need to install two additional packages:
 | Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot (power off=shutdown)|  ✅ 	| ADB access          	|  ✖️✖️ |
 | MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
 | SMS in, out                    	|  ✅ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi (2.4GHz & 5GHz)  |  ✅	|
-| Change audio routings         	|  ✅	| GPU Support (Max_freq:675MHz)        	|  ✅ 	| Hotspot		|  ✅	|
+| Change audio routing          	|  ✅	| GPU Support (Max_freq:675MHz)        	|  ✅ 	| Hotspot		|  ✅	|
 | Voice in calls                	|  ✅ 	| NFC                                   |  ❔   | Flight mode           |  ✅	|
 | Volume control in calls            	|  ✅ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
 | Double touch to wake            	|  ✅ 	|
@@ -209,20 +209,20 @@ After installation you will need to install two additional packages:
 - **❔** *Not tested.*
 - **✖️✖️** *Global issue.*  
 
-NFC on Droidian seem to a global issue.  
+NFC on Droidian seems to be a global issue.  
 60Hz by default.  
 Sound not linear.  
-Output to speaker - Tests speakers works. 
+Output to speaker - speaker test works. 
 
 GPU max_freq 675MHz ok WITHOUT patch  
-GPU auto increase frequency NOT works by default. -> need to set min_freq 675MHz
+GPU auto increase frequency does NOT work by default. -> need to set min_freq 675MHz
 
-Need  sudo chmod 666 /dev/socket/micshm
+Needed: `sudo chmod 666 /dev/socket/micshm`
 
 Change audio routing : yes with Droidian and only head or hand-free mode with calls app
 Mics routing not correct, solve with mixer_paths_overlay_static.xml - Mic volume increased and correct for me.  
-Mic can be mute during call in head and free hand mode.  
-Volume can be changed during call in head and free hand mode. The firsts step don't works due to not linear curve.
+Mic can be muted during call in head and free hand mode.  
+Volume can be changed during call in head and free hand mode. The first steps don't work due to non linear curve.
 
 
 ## Waydroid A13
@@ -238,12 +238,12 @@ Volume can be changed during call in head and free hand mode. The firsts step do
 | GPU Support (glmark2 test)           	|  ✅	| Light sensor          |  ✅	|
 
 
-Some sensors need to be filtered (UBT seem to did it on Vayu)  
+Some sensors need to be filtered (UBT seems to do it on Vayu)  
 
 Video recording with hardware encoding with Waydroid : qcom.encoder.avc h264 + HEVC (h265) - 4k max @camera1 api - 4k max @camera2 api  
-Video recording with mic on OpenCamera need disable ccodec (debug.stagefright.ccodec=0 in /var/lib/waydroid/waydroid_base.prop and /var/lib/waydroid/waydroid.prop)  
+Video recording with mic on OpenCamera needs ccodec disabled (debug.stagefright.ccodec=0 in /var/lib/waydroid/waydroid_base.prop and /var/lib/waydroid/waydroid.prop)  
 Need wiki lxc waydroid add for photo and video
 
 ## Installation
 
-Just follow the instructions in the release notes, identical procedure to option 1
+Just follow the instructions in the release notes, identical procedure to option 1 
