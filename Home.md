@@ -122,9 +122,18 @@ It will output details about your APN, which you should use to set up Mobile Dat
 
 Currently we experience two issues with calls: audio is sporadically muted, and the phone display sometimes freaks out ([Issue #5](https://github.com/droidian-vayu/droidian-images/issues/4)).
 
-To solve muted audio and no sound in calls run `systemctl --user restart pulseaudio` in terminal.
+To solve muted audio and no sound in calls run `systemctl --user restart pulseaudio` in terminal or reboot the device.
 
 To solve the display issue run `gsettings set mobi.phosh.shell.proximity enable-proximity-sensor false` in terminal or if using dconf-editor set the setting /mobi/phosh/shell/proximity/enable-proximity-sensor to false.
+
+### Onscreen keyboard
+
+You can edit the shortcuts available in the top row of the Terminal layout.
+
+The easiest way is by using dconf-editor to edit the value of /sm/puri/phosh/osk/terminal/shortcuts to your liking (for example, to add arrows insert `'Left', 'Up', 'Down', 'Right', ` in a place to your liking of the current value, or you can delete unneeded shortcuts). 
+
+You can also use gsettings but heavy use of escape symbols `\` is needed due to the presence of shell reserved symbols in the value array. 
+To inspect the value run `gsettings get sm.puri.phosh.osk.Terminal shortcuts`.
 
 ### Persistent scaling after reboots
 
