@@ -266,3 +266,8 @@ sudo mmcli -m any --location-enable-gps-nmea --location-enable-gps-raw && /usr/l
 (the `&!` at the end is necessary, if omitted you won't be able to leave the terminal without killing the geoclue agent).
 
 After running the command above reopen Waydroid and GPSTest.
+
+### Miscellaneous
+
+To set the hostname you can edit `/etc/hostname` and/or the System/About section of Settings. 
+In addition you can edit `/usr/lib/droidian/device/preferred-hostname` (although this file doesn't seem to have the intended effect).
