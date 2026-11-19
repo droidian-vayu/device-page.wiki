@@ -118,6 +118,14 @@ Run `sudo /usr/share/ofono/scripts/list-contexts` in terminal
 
 It will output details about your APN, which you should use to set up Mobile Data in the Settings app (Access Point Names). After that data should work within GUI. You may need to turn Mobile Data on and off, but usually you just need to wait a little. Right now after reboot you need to turn it off and on again. 
 
+### Calls
+
+Currently we experience two issues with calls: audio is sporadically muted, and the phone display sometimes freaks out ([Issue #5](https://github.com/droidian-vayu/droidian-images/issues/4)).
+
+To solve muted audio and no sound in calls run `systemctl --user restart pulseaudio` in terminal.
+
+To solve the display issue run `gsettings set mobi.phosh.shell.proximity enable-proximity-sensor false` in terminal or if using dconf-editor set the setting /mobi/phosh/shell/proximity/enable-proximity-sensor to false.
+
 ### Persistent scaling after reboots
 
 Edit the `scale` setting in the `/etc/phosh/phoc.ini` file
