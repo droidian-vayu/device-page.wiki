@@ -1,10 +1,10 @@
 Today we have 3 choices for Droidian on Vayu : 
-1. Conventional, more stable and tested but with less features : Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor
+1. Conventional, more stable and tested but with less features : Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (this is the default at the moment)
 2. The replacement of Droidian/Sailfish vendor by MIUI 12.5.9.0 : Droidian 101 + kernel 4.14-190 + MIUI 12.5.9.0 Vendor
 3. The new kernel with MIUI 12.5.9.0 vendor : Droidian 101 + kernel LTS 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations
 
 # Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (Option : 1)
-[Latest satble](https://github.com/droidian-vayu/droidian-images/releases/tag/Latest) : 20251024 - Oct 24, 2025
+[Latest stable](https://github.com/droidian-vayu/droidian-images/releases/tag/droidian/101.20261023) : 20261023 - Oct 23, 2026
 
 ## Features & Usability
 
@@ -77,8 +77,12 @@ GPU max_freq 675MHz ok with patch
   
 Update 101 - 2025-11-30 : ok   
 
+## Installation
+
+This is the default install, just follow the instructions at the [wiki home](https://github.com/droidian-vayu/device-page/wiki)
+
 # Droidian 101 + kernel 4.14-190 + Miui 12.5.9 Vendor (Option : 2)
-[Latest satble](https://github.com/droidian-vayu/droidian-images/releases/tag/Latest) : 20251024 - Oct 24, 2025
+[Latest stable](https://github.com/droidian-vayu/droidian-images/releases/tag/droidian/101.20261023) : 20261023 - Oct 23, 2026
 
 ## Features & Usability
 
@@ -161,8 +165,19 @@ Video recording with hardware encoding with Waydroid : qcom.encoder.avc h264 + H
 Video recording with mic on OpenCamera need disable ccodec (debug.stagefright.ccodec=0 in /var/lib/waydroid/waydroid_base.prop and /var/lib/waydroid/waydroid.prop)  
 Need wiki lxc waydroid add for mic
 
-# Droidian 101 + kernel LTS 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations (Option : 3)
+## Installation
 
+You must exclude the vendor partition from the flashing process.
+When following the [wiki](https://github.com/droidian-vayu/device-page/wiki) instructions:
+
+* if following the recommended way with the fastboot-flashable image - at step 3 you must use the script `flash_all_except_vendor.sh` (or `flash_all_except_vendor.bat` if on windows)
+* if following the recovery-flashable zip way you must omit step 6 to avoid flashing the droidian vendor image and leave the miui vendor in place
+
+After installation you will need to install two additional packages:
+`sudo apt install adaptation-xiaomi-vayu-miui-vendor adaptation-xiaomi-vayu-miui-vendor-configs`
+
+# Droidian 101 + kernel LTS 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations (Option : 3)
+[Latest stable](https://github.com/droidian-xiaomi-vayu-lts/droidian-images/releases/tag/droidian%2F101_patchlevel%2B2025-11-30%2BAdapt-3%2BRC4) : 20260218 - Feb 18, 2026
 
 ## Features & Usability
 
@@ -228,3 +243,7 @@ Some sensors need to be filtered (UBT seem to did it on Vayu)
 Video recording with hardware encoding with Waydroid : qcom.encoder.avc h264 + HEVC (h265) - 4k max @camera1 api - 4k max @camera2 api  
 Video recording with mic on OpenCamera need disable ccodec (debug.stagefright.ccodec=0 in /var/lib/waydroid/waydroid_base.prop and /var/lib/waydroid/waydroid.prop)  
 Need wiki lxc waydroid add for photo and video
+
+## Installation
+
+Just follow the instructions in the release notes, identical procedure to option 1
