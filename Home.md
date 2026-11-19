@@ -16,7 +16,7 @@
 | Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot                	|  ✅ 	| ADB access          	|  ✖️✖️ 	|
 | MMS in, out                   	|  ❔ 	| Wireless External monitor        	|  ✖️✖️	| MTP access           	|  ✅ 	|
 | SMS in, out                    	|  ✅ 	| Bluetooth                        	|  ✅ 	| WiFi			|  ✅	|
-| Change audio routings          	|  ✅	| Flight mode                      	|  ✅ 	| Hotspot		|  ✅	|
+| Change audio routing          	|  ✅	| Flight mode                      	|  ✅ 	| Hotspot		|  ✅	|
 | Voice in calls **               	|  ✅✖️ 	|
 
 - **✅** *Confirmed working.*
@@ -29,7 +29,7 @@
 
 \** - Voice works in calls, but you can't change the volume of earpiece, can be too loud.
 
-\*** - GPS works in Waydroid (thought it may need to run GPSTest app from F-Droid to force it)
+\*** - GPS works in Waydroid (thought you may need to run GPSTest app from F-Droid to force it)
 
 # Installation guide
 
@@ -38,7 +38,7 @@
 **The default password is - 1234**
 
 ## The recommended way
-Fastboot-flashable images are the recommended way to install Droidian. Fastboot-flashable image is device-specific, support Full Disk Encryption, and make use of the whole userdata partition.
+Fastboot-flashable images are the recommended way to install Droidian. Fastboot-flashable image is device-specific, supports Full Disk Encryption, and makes use of the whole userdata partition.
 
 Expected:
 * [Unlocked bootloader](https://forum.xda-developers.com/t/guide-unlock-root-how-to-unlock-bootloader-flash-arrowos-v11-0-rom-and-root-xiaomi-poco-x3-pro.4267623/)
@@ -98,10 +98,13 @@ You need to install few more packages :
 
 `sudo apt install libdroid-hal-lights droidian-quirks-firefox-gpu`
    
-Phoc have some random bugs, that not been solved in Droidian repo, so you could install the corrected one :   
+Phoc has some random bugs, that have not been solved in Droidian repo, so you could install the corrected one :   
+
 `wget https://github.com/droidian-vayu/droidian-phoc/releases/download/latest/phoc_0.47.0-1.git20261106162237.87a8083.next.phosh.0.47_arm64.deb`
+
 `sudo dpkg -i phoc_0.47.0-1.git20261106162237.87a8083.next.phosh.0.47_arm64.deb`   
-It is on us git and build by git.   
+
+It is hosted on our github and built by github.   
 
 ___
 # Useful info (also fixes, hacks) 
@@ -120,7 +123,7 @@ It will output details about your APN, which you should use to set up Mobile Dat
 
 ### Calls
 
-Currently we experience two issues with calls: audio is sporadically muted, and the phone display sometimes freaks out ([Issue #5](https://github.com/droidian-vayu/droidian-images/issues/4)).
+Currently we experience two issues with calls: audio is sporadically muted, and the phone display sometimes freaks out (Issue [#5](https://github.com/droidian-vayu/droidian-images/issues/4)).
 
 To solve muted audio and no sound in calls run `systemctl --user restart pulseaudio` in terminal or reboot the device.
 
@@ -130,7 +133,7 @@ To solve the display issue run `gsettings set mobi.phosh.shell.proximity enable-
 
 You can edit the shortcuts available in the top row of the Terminal layout.
 
-The easiest way is by using dconf-editor to edit the value of /sm/puri/phosh/osk/terminal/shortcuts to your liking (for example, to add arrows insert `'Left', 'Up', 'Down', 'Right', ` in a place to your liking of the current value, or you can delete unneeded shortcuts). 
+The easiest way is by using dconf-editor to edit the value of /sm/puri/phosh/osk/terminal/shortcuts (for example, to add arrows insert `'Left', 'Up', 'Down', 'Right', ` in a place to your liking of the current value, or you can delete unneeded shortcuts). 
 
 You can also use gsettings but heavy use of escape symbols `\` is needed due to the presence of shell reserved symbols in the value array. 
 To inspect the value run `gsettings get sm.puri.phosh.osk.Terminal shortcuts`.
@@ -156,7 +159,7 @@ You can change it to 2.75, or 2.743, basically any number you want.
 
 ### SD card
 
-To be able to use sdcard, you should change the active SIM slot.
+To be able to use the sdcard, you should change the active SIM slot.
 
 The default sim card is the hybrid SDcard/SIM port : slot1 (the bigger) = hybrid sd/nano_sim & slot2 (the smaller) = nano sim only port.
 
@@ -170,7 +173,7 @@ ExpectSlots = slot2
 path = /ril_0
 slot = 1
 ```
-Reboot and the sim would work in the second slot, so you can put your sdcard into the first one.
+Reboot and the sim should work in the second slot, so you can put your sdcard into the first one.
 
 ### Flatpak
 To use flatpak with flathub, in terminal do:
@@ -185,22 +188,22 @@ Comment the line : `<!--                <deny send_destination="org.freedesktop.
 Reload dbus : `sudo systemctl reload dbus`
 
 ### Camera issues on Droidian
-Some time the camera stay black or camera app can tell that they cannot access to cameras.
+Sometimes the camera stays black or camera app can tell that they cannot access the cameras.
 
-We have a bug with the init process, so if it happen you only have to kill the process and it will restart and works.
+We have a bug with the init process, so if it happens you only have to kill the process and it will restart and work.
 
 You can make a mini script for it.
 
 `killall camera_service`
 
-If it is ok, it stay ok until you start Waydroid (it could have a conflict)
+If it is ok, it stays ok until you start Waydroid (it could have a conflict)
 
 ### Camera issues on Waydroid
-Some time, in Waydroid to, the camera stay black or camera app can tell that they cannot access to cameras. 
+Sometimes, in Waydroid too, the camera stays black or camera app can tell that they cannot access the cameras. 
 
-It could have conflict between Droidian and Waydroid
+It could be a conflict between Droidian and Waydroid
 
-You only have to kill the process and it will restart and works.
+You only have to kill the process and it will restart and work.
 
 You can make a mini script for it.
 
@@ -210,15 +213,15 @@ You can make a mini script for it.
 ### Camera recording (with audio) issues on Waydroid
 With Droidian Vendor we could record up to 1080p with Camera 1 api, and 4k with camera 2 api.
 
-Videos recording with sound is bugged due to a global Halium bug. C2 Codec don't works, so we need to force to use ACodec instead of CCodec.
+Video recording with sound is bugged due to a global Halium bug. C2 Codec doesn't work, so we need to force to use ACodec instead of CCodec.
 
 It is a one time config patch, on your waydroid_base.prop : 
 
 Edit the file : `sudo nano /var/lib/waydroid/waydroid_base.prop`
-Change `debug.stagefright.ccodec=1` by `debug.stagefright.ccodec=0` if `debug.stagefright.ccodec=1` don't exist, simply add : `debug.stagefright.ccodec=0`
+Change `debug.stagefright.ccodec=1` to `debug.stagefright.ccodec=0` or if `debug.stagefright.ccodec=1` doesn't exist, simply add : `debug.stagefright.ccodec=0`
 
 ### MTP-Server
-To use the Droidian phone as an MTP Server (as a computer) and to become an host to accept a client Android or other phone.
+To use the Droidian phone as an MTP Server (as a computer) and to become a host to accept a client Android or other phone.
 
 You have to install nautilus (the explorer, or other file explorer with MTP support) and libmtp-runtime :
 
@@ -229,7 +232,7 @@ You have to install nautilus (the explorer, or other file explorer with MTP supp
 `ssh droidian@10.15.19.82`
 
 ### Disable doubletap to wake
-By default the device can be wake-up with doubletap on the screen, it is possible to disable it :   
+By default the device can be woken up with doubletap on the screen, it is possible to disable it :   
 `sudo nano /usr/lib/systemd/user/doubletapdisable.service`
 copy :   
 ```
