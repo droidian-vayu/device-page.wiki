@@ -10,7 +10,7 @@ Today we have 3 choices for Droidian on Vayu :
 
 |                               	|    	|                                  	|    	|                      	|   	|
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
-| Manual brightnes (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
+| Manual brightness (max 4095/4095)    	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
 | No reboot needed for 1 week    	|  ✅	| Fingerprint reader  	                |  ✅  	| Waydroid		|  ✅	|
 | Torchlight (1/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
@@ -38,11 +38,11 @@ Today we have 3 choices for Droidian on Vayu :
 
 ** : Voice is audible but at maximum level
   
-NFC on Droidian seems to a global issue.  
+NFC on Droidian seems to be a global issue.  
 120Hz by default.  
 Sound not linear.  
 Output to speaker - speaker test works.  
-Change audio routing : yes with Droidian and only head or hand-free mode with calls app
+Change audio routing : yes with Droidian and only headset or hands-free mode with calls app
   
 BUG with proximity sensor during call or when the phone rings.  
 Can't change volume during call : voice_send_vol_step_cmd: DSP returned error[ADSP_EFAILED]
@@ -88,7 +88,7 @@ This is the default install, just follow the instructions at the [wiki home](htt
 
 |                               	|    	|                                  	|    	|                      	|   	|
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
-| Manual brightnes (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
+| Manual brightness (max 4095/4095)    	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
 | No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |  ✖️  	| Waydroid		|  ✅	|
 | Torchlight (1/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
@@ -116,15 +116,15 @@ This is the default install, just follow the instructions at the [wiki home](htt
 
 ** : Voice level can be changed but the lower steps don't work (pulseaudio-modules-droid-modern issue) (non linear curve).     
   
-NFC on Droidian seems to a global issue.  
+NFC on Droidian seems to be a global issue.  
 60Hz by default.  
 Sound not linear.  
 Output to speaker - speaker test works.  
   
-Change audio routing : yes with Droidian and only head or hand-free mode with calls app
+Change audio routing : yes with Droidian and only headset or hands-free mode with calls app
   
-Mic can be muted during call in head and free hand mode.  
-Volume can be changed during call in head and free hand mode. The first steps don't work due to non linear curve.  
+Mic can be muted during call in headset and hands-free mode.  
+Volume can be changed during call in headset and hands-free mode. The first steps don't work due to non linear curve.  
   
 ### Already included in adaptation vayu + adaptation Miui :  
 /usr/lib/droid-vendor-overlay/etc/audio/audio_policy_configuration.xml for sound.
@@ -139,7 +139,7 @@ Video with sound 4k Software and Hardware (Droidian-camera v2) WITH mic.
 Mics routing not correct, solve with mixer_paths_overlay_static.xml - Mic volume increased and correct for me.  
   
 ### Unsolved
-Sometimes qcom video library (when we recording video in HW mode) has a PID > 65535 (limit for 32bits) and we see on logcat :  
+Sometimes qcom video library (when we are recording video in HW mode) has a PID > 65535 (limit for 32bits) and we see on logcat :  
 `libc    : Limited by the size of pthread_mutex_t, 32 bit bionic libc only accepts pid <= 65535, but current pid is xxx`  
 A solution is to limit the PID number to 65535, but it is a limitation for the OS, so Droidian can't have more than 65535 process.   
 `echo 'kernel.pid_max=65535' | sudo tee /etc/sysctl.d/99-halium-compat.conf`  
@@ -183,7 +183,7 @@ After installation you will need to install two additional packages:
 
 |                               	|    	|                                  	|    	|                      	|   	|
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
-| Manual brightnes (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
+| Manual brightness (max 4095/4095)    	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
 | No reboot needed for 1 week    	|  ✅	| Fingerprint reader  	                |  ✅❔	| Waydroid		|  ✅	|
 | Torchlight (495/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ❔ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
@@ -219,10 +219,10 @@ GPU auto increase frequency does NOT work by default. -> need to set min_freq 67
 
 Needed: `sudo chmod 666 /dev/socket/micshm`
 
-Change audio routing : yes with Droidian and only head or hand-free mode with calls app
+Change audio routing : yes with Droidian and only headset or hands-free mode with calls app
 Mics routing not correct, solve with mixer_paths_overlay_static.xml - Mic volume increased and correct for me.  
-Mic can be muted during call in head and free hand mode.  
-Volume can be changed during call in head and free hand mode. The first steps don't work due to non linear curve.
+Mic can be muted during call in headset and hands-free mode.  
+Volume can be changed during call in headset and hands-free mode. The first steps don't work due to non linear curve.
 
 
 ## Waydroid A13
