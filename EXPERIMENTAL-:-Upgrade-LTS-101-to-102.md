@@ -1,6 +1,6 @@
 ⚠️ This is experimental and tested only one time. ⚠️  
 Always keep Wi-Fi on, because after reboot GUI will no longer work.  
-It need to make droidian-apex-manager with a correction.  
+You need to make droidian-apex-manager with a correction.  
    
 ## Download and install Droidian 101 LTS Vayu  
 [LTS releases](https://github.com/droidian-xiaomi-vayu-lts/droidian-images/releases). Tested with Droidian 101 (patchlevel 2025-11-30 Adapt-3 RC4) 
@@ -10,7 +10,7 @@ It need to make droidian-apex-manager with a correction.
 ## Install SSH  
 `sudo apt install droidian-quirks-devtools adaptation-hybris-devtools openssh-server`  
   
-## Put 102 sources  
+## Point to 102 sources  
 `sudo nano /etc/apt/apt.conf.d/90-droidian-snapshot`   
 Add one line : `Acquire::Droidian::Version "102";`  
 `sudo apt update`  
@@ -18,7 +18,7 @@ Add one line : `Acquire::Droidian::Version "102";`
 ## Upgrade with Software application
 I think it is better with the update system of Software application. I used it.  
 Go to updates and press the refresh button, and press download or install.  
-It will download all news paquackages and reboot to install it during boot, and reboot again.  
+It will download all new packages and reboot to install the update during boot, and reboot again.  
 Now the system is 102 and GUI is broken (due to Halium).  
 
 ## Check failed services :  
@@ -67,6 +67,6 @@ sudo make install
    
 ## reboot and test :  
 `systemctl --failed`   
-You should have no result and the phone will boot GUI. 
+You should have no result and the phone will boot to GUI. 
    
 Have fun !   
