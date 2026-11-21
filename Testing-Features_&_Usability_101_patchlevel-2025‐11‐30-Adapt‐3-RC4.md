@@ -2,7 +2,7 @@
 
 |                               	|    	|                                  	|    	|                      	|   	|
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
-| Manual brightnes (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
+| Manual brightness (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
 | No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |  ✅  	| Waydroid		|  ✅	|
 | Torchlight (495/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback          	|  ❔ 	| Proximity           	|  ✅ 	|
@@ -16,7 +16,7 @@
 | Incoming, outgoing calls      	|  ❔ 	| Shutdown / Reboot (power=reboot)     	|  ✅ 	| ADB access          	|  ✖️✖️ |
 | MMS in, out                   	|  ❔ 	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
 | SMS in, out                    	|  ❔ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi			|  ✅	|
-| Change audio routings          	|  ❔	| Flight mode                      	|  ✅ 	| Hotspot		|  ✖️	|
+| Change audio routing           	|  ❔	| Flight mode                      	|  ✅ 	| Hotspot		|  ✖️	|
 | Voice in calls **               	|  ❔ 	| NFC                                   |  ❔   | 
 
 - **✅** *Confirmed working.*
@@ -25,31 +25,32 @@
 - **❔** *Not tested.*
 - **✖️✖️** *Global issue.*
 
-NFC on Droidian seem to a global issue.
+NFC on Droidian seems to be a global issue.
 
 /sys/class/backlight/backlight/brightness 
 
 /sys/class/leds/flashlight/brightness
 
-Need to install ssh
+Needed : install ssh
 
-Need country wifi + BT
+Needed : country wifi + BT
 
 For 120Hz : wlr-randr --output HWCOMPOSER-1 --custom-mode 1080x2400@120
 
 For increasing mic level :  
-Info : we have us 2 mics in ADC1 and 3 channel.  
-In lxc-attach android bash with Tymix : https://github.com/Dinodva/Tinymix-Binary-Installer-Magisk-Module/releases/tag/1.0  
+Info : we have 2 mics in ADC1 and 3 channels.  
+In `lxc-attach android bash` with Tinymix : https://github.com/Dinodva/Tinymix-Binary-Installer-Magisk-Module/releases/tag/1.0  
 `./tinymix "ADC1 Volume" 20`
 `./tinymix "ADC3 Volume" 20`  
 Default gain is 12. Now we put 20 (the highest) and it is immediate.
 
-For setting GPU Max frequency to the max (currently lock to the min in Droidian, but ok on UBT) :   
-With lxc-attach android bash   
+For setting GPU Max frequency to the max (currently locked to the min in Droidian, but ok on UBT) :   
+With `lxc-attach android bash` : 
+
 `cd /sys/devices/platform/soc/2c00000.qcom,kgsl-3d0/devfreq/2c00000.qcom,kgsl-3d0`   
 `echo 675000000 > min_freq`  
-To turn back the original frequency : echo `257000000 > min_freq`   
-So Vayu GPU is lock to 257MHz and the GPU max is 675MHz   
+To turn back the original frequency : `echo 257000000 > min_freq`   
+So Vayu GPU is locked to 257MHz and the GPU max is 675MHz   
 
 
 # Waydroid A13
