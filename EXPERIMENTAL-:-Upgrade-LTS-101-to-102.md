@@ -1,6 +1,7 @@
-⚠️ This is experimental and tested only one time. ⚠️  
+⚠️ This is experimental and tested only a few times. ⚠️  
 Always keep Wi-Fi on, because after reboot GUI will no longer work.  
 You need to make droidian-apex-manager with a correction.  
+In the last section you will find a link to a precompiled droidian-apex-manager.
    
 ## Download and install Droidian 101 LTS Vayu  
 [LTS releases](https://github.com/droidian-xiaomi-vayu-lts/droidian-images/releases). Tested with Droidian 101 (patchlevel 2025-11-30 Adapt-3 RC4) 
@@ -12,7 +13,8 @@ You need to make droidian-apex-manager with a correction.
   
 ## Point to 102 sources  
 `sudo nano /etc/apt/apt.conf.d/90-droidian-snapshot`   
-Add one line : `Acquire::Droidian::Version "102";`  
+Add one line : `Acquire::Droidian::Version "102";`
+
 `sudo apt update`  
 
 ## Upgrade with Software application
@@ -69,4 +71,10 @@ sudo make install
 `systemctl --failed`   
 You should have no result and the phone will boot to GUI. 
    
-Have fun !   
+Have fun !
+
+## Easier procedure to avoid building and GUI issues after reboot:
+
+You can install a precompiled droidian-apex-manager.deb from our ports [mantainers github](https://github.com/DavidDharma/droidian-apex-manager/releases/download/latest/droidian-apex-manager_1.0.1+git20261127101627.856efa2.droidian_arm64.deb) and hold it with `sudo apt-mark hold droidian-apex-manager`, then edit lvm2-monitor.service BEFORE upgrading through Software app.
+
+This way when you reboot after upgrading and rebooting you can get straight to GUI without needing SSH access to fix these issues.
