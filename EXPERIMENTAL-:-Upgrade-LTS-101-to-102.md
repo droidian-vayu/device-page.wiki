@@ -17,6 +17,10 @@ Add one line : `Acquire::Droidian::Version "102";`
 
 `sudo apt update`  
 
+## Install droidian-apex-manager
+You can find [here](#easier-procedure-to-avoid-building-and-gui-issues-after-reboot) the procedure to download and install the deb before the upgrade.  
+So it not need to build it after upgrade anymore.   
+
 ## Upgrade with Software application
 I think it is better with the update system of Software application. I used it.  
 Go to updates and press the refresh button, and press download or install.  
@@ -36,6 +40,7 @@ reload :
 `sudo systemctl daemon-reload`  
   
 ## Solve lxc@android.service :  
+Not need if you install droidian-apex-manager deb before upgrade : [here](#easier-procedure-to-avoid-building-and-gui-issues-after-reboot) 
 ### Packages need :  
 `sudo apt install build-essential zlib1g-dev debhelper python3 dpkg-dev git cmake pkg-config`  
   
