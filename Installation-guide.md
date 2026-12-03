@@ -1,4 +1,5 @@
-# Installation guide
+The installation guide for the option 2, the current supported Vayu port, is on the [README.md](https://github.com/droidian-vayu/droidian-images/blob/droidian/README.md)   
+# Installation guide - For option 1 - DEPRECIATED - ARCHIVED
 
 **Do not use usb 3.0 ports for flashing, it can lead to problems**
 
