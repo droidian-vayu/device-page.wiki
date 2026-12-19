@@ -1,4 +1,4 @@
-# Features & Usability
+# Features & Usability (option : 1)
 
 |                               	|    	|                                  	|    	|                      	|   	|
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
@@ -33,16 +33,16 @@
 
 # About Vayu ports :
 Today we have 3 working options :
-1) Conventional, more stable and tested but with less features and with **call volume issues** : Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (it's still possible but depreciated)
-2) The replacement of Droidian/Sailfish vendor with MIUI 12.5.9.0 : Droidian 101 + kernel 4.14-190 + MIUI 12.5.9.0 Vendor - **Stable** and **working** - **Current supported**
-3) The new kernel with MIUI 12.5.9.0 vendor : Droidian 101 + kernel LTS 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations - Stable today, but keeping it for advanced users.
+1) The **current supported** port : The replacement of Droidian/Sailfish vendor with MIUI 12.5.9.0 : Droidian 101 + kernel 4.14-190 + MIUI 12.5.9.0 Vendor + Adaptations for Miui - **Stable** and **working**
+2) The new kernel with MIUI 12.5.9.0 vendor : Droidian 101 + kernel **LTS** 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations - Stable today, but keeping it for advanced users.
+3) Conventional (but **DEPRECIATED**), more stable and tested but with less features and with **call volume issues** : Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (it's still possible but depreciated)   
       
-The [README.md](https://github.com/droidian-vayu/droidian-images/blob/droidian/README.md) explain how to install the option 2 (current supported). Other options are detailed in Installation guide.
+The [README.md](https://github.com/droidian-vayu/droidian-images/blob/droidian/README.md) explain how to install the option 1 (current supported). Other options are detailed in Installation guide.
 
 # Installation guide
-The installation guide for the option 2, the current supported Vayu port, is on the [README.md](https://github.com/droidian-vayu/droidian-images/blob/droidian/README.md)   
-The archived installation guide for the option 1 is moved to [Installation-guide](https://github.com/droidian-vayu/device-page/wiki/Installation-guide)   
-For the option 3, the guide is here : [Vayu LTS Image](https://github.com/droidian-xiaomi-vayu-lts/droidian-images/releases) and you can look at the option 2 for help   
+The installation guide for the option 1, the current supported Vayu port, is on the [README.md](https://github.com/droidian-vayu/droidian-images/blob/droidian/README.md)   
+The archived installation guide for the option 3 is moved to [Installation-guide](https://github.com/droidian-vayu/device-page/wiki/Installation-guide)   
+For the option 2, the guide is here : [Vayu LTS Image](https://github.com/droidian-xiaomi-vayu-lts/droidian-images/releases) and you can look at the option 1 for help   
 ___
 # Useful info (also fixes, hacks) 
 
