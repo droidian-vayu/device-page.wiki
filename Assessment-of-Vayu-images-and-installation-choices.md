@@ -1,87 +1,10 @@
 Today we have 3 choices for Droidian on Vayu : 
-1. Conventional, more stable and tested but with less features : Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (this is the default at the moment)
-2. The replacement of Droidian/Sailfish vendor with MIUI 12.5.9.0 : Droidian 101 + kernel 4.14-190 + MIUI 12.5.9.0 Vendor
-3. The new kernel with MIUI 12.5.9.0 vendor : Droidian 101 + kernel LTS 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations
+1. The **current supported** port : The replacement of Droidian/Sailfish vendor with MIUI 12.5.9.0 : Droidian 101 + kernel 4.14-190 + MIUI 12.5.9.0 Vendor + Adaptations for Miui - **Stable** and **working**
+2. The new kernel with MIUI 12.5.9.0 vendor : Droidian 101 + kernel **LTS** 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations - Stable today, but keeping it for advanced users.
+3. Conventional (but **DEPRECIATED**), more stable and tested but with less features and with **call volume issues** : Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (it's still possible but depreciated)  
 
-# Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (Option : 1)
-[Latest stable](https://github.com/droidian-vayu/droidian-images/releases/tag/droidian/101.20261023) : 20261023 - Oct 23, 2026
 
-## Features & Usability
-
-|                               	|    	|                                  	|    	|                      	|   	|
-|-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
-| Manual brightness (max 4095/4095)    	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
-| No reboot needed for 1 week    	|  ✅	| Fingerprint reader  	                |  ✅  	| Waydroid		|  ✅	|
-| Torchlight (1/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
-| Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
-| Flashlight                    	|  ✅	| Anbox patches                    	|  ✅❔	| Rotation            	|  ✅ 	|
-| Photo                         	|  ✅	| AppArmor patches                 	|  ✅❔	| Touchscreen          	|  ✅ 	|
-| Video (1080p) Sw with mic & Hw no Mic	|  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ✅ 	|
-| Switching between cameras     	|  ✅	| Offline charging                 	|  ✅❔	| Loudspeaker          	|  ✅	|
-| Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅❔	| Microphone(Built&Back)|  ✅	|
-| Carrier info, signal strength 	|  ✅ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
-| Data connection (4G ok)              	|  ✅ 	| RTC time (only in RO)                	|  ✖️ 	| Pin unlock           	|  ✅ 	|
-| Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot (power off=shutdown)|  ✅ 	| ADB access          	|  ✖️✖️ |
-| MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
-| SMS in, out                    	|  ✅ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi (2.4GHz & 5GHz)  |  ✅	|
-| Change audio routing          	|  ✅	| GPU Support (Max_freq:585MHz->675MHz)	|  ✅ 	| Hotspot		|  ✖️	|
-| Voice in calls **               	|  ✅ 	| NFC                                   |  ❔   | Flight mode           |  ✅	|
-| Volume control in calls            	|  ✖️ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
-| Double touch to wake            	|  ✅ 	|
-| FM radio                      	|  ❔ 	|
-
-- **✅** *Confirmed working.*
-- **✅✖️** *Working to some extent but with issues.*
-- **✖️** *Not Working.*
-- **❔** *Not tested.*
-- **✖️✖️** *Global issue.*
-
-** : Voice is audible but at maximum level
-  
-NFC on Droidian seems to be a global issue.  
-120Hz by default.  
-Sound not linear.  
-Output to speaker - speaker test works.  
-Change audio routing : yes with Droidian and only headset or hands-free mode with calls app
-  
-BUG with proximity sensor during call or when the phone rings.  
-Can't change volume during call : voice_send_vol_step_cmd: DSP returned error[ADSP_EFAILED]
-
-### Already included in adaptation vayu :  
--> needed : 70-vayu-fix-torch.rules + add android_camera group 
-GPU max_freq 675MHz ok with patch  
-GPU auto increase frequency does NOT work by default. -> you need to set min_freq 675MHz  
-Mics routing is not correct, solve with mixer_paths_overlay_static.xml - Mic volume increase is correct for me. 
-  
-HW video recording with sound needs libaudioclient fix and droidmedia fix but is not sufficient.  
-Video with sound 1080p Software with sound and Hardware (Droidian-camera v2) only without mic.   
-
-## Waydroid A13
-|                               	|    	|                                  	|    	| 
-|-------------------------------	|----	|----------------------------------	|----	|
-| Torchlight (max ??)                  	|  ✅	| GPS                   |  ✅ 	|
-| Vibration                     	|  ❔ 	| Proximity           	|  ✅ 	|
-| Flashlight                    	|  ✅	| Rotation            	|  ✅ 	|
-| Photo                         	|  ✅	| NFC                   |  	|
-| Video (1080p + mic) hw - 4k cam2api 	|  ✅	| Microphone            |  ✅	|
-| Compass                       	|  ✅	| Accelerometer         |  ✖️	|
-| Gyroscope                       	|  ✅	| Magnetic field        |  ✅	|
-| GPU Support (glmark2 test)           	|  ✅	|                       |  	|
-
-Video recording with hardware encoding with Waydroid : qcom.encoder.avc h264 + HEVC (h265) - 1080p max @camera1 api - 4k max @camera2 api  
-Video recording with mic on OpenCamera needs ccodec disabled (debug.stagefright.ccodec=0 in /var/lib/waydroid/waydroid_base.prop and /var/lib/waydroid/waydroid.prop)  
-NFC A13 : android.hardware.nfc.* /var/lib/waydroid/host-permissions/ + ...  
-Some sensors need to be filtered (UBT seems to do it on Vayu)  
-GPU auto increase frequency works by default.  
-GPU max_freq 675MHz ok with patch  
-  
-Update 101 - 2025-11-30 : ok   
-
-## Installation
-
-This is the default install, just follow the instructions at the [wiki home](https://github.com/droidian-vayu/device-page/wiki)
-
-# Droidian 101 + kernel 4.14-190 + Miui 12.5.9 Vendor (Option : 2)
+# 1) Droidian 101 + kernel 4.14-190 + Miui 12.5.9 Vendor (Option : 1)
 [Latest stable](https://github.com/droidian-vayu/droidian-images/releases/tag/droidian/101.20261023) : 20261023 - Oct 23, 2026
 
 ## Features & Usability
@@ -176,7 +99,7 @@ When following the [wiki](https://github.com/droidian-vayu/device-page/wiki) ins
 After installation you will need to install two additional packages:
 `sudo apt install adaptation-xiaomi-vayu-miui-vendor adaptation-xiaomi-vayu-miui-vendor-configs`
 
-# Droidian 101 + kernel LTS 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations (Option : 3)
+# 2) Droidian 101 + kernel LTS 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations (Option : 2)
 [Latest stable](https://github.com/droidian-xiaomi-vayu-lts/droidian-images/releases/tag/droidian%2F101_patchlevel%2B2025-11-30%2BAdapt-3%2BRC4) : 20260218 - Feb 18, 2026
 
 ## Features & Usability
@@ -247,3 +170,81 @@ Need wiki lxc waydroid add for photo and video
 ## Installation
 
 Just follow the instructions in the release notes, identical procedure to option 1 
+
+# 3) Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (Option : 3)
+[Latest stable](https://github.com/droidian-vayu/droidian-images/releases/tag/droidian/101.20261023) : 20261023 - Oct 23, 2026
+
+## Features & Usability
+
+|                               	|    	|                                  	|    	|                      	|   	|
+|-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
+| Manual brightness (max 4095/4095)    	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
+| No reboot needed for 1 week    	|  ✅	| Fingerprint reader  	                |  ✅  	| Waydroid		|  ✅	|
+| Torchlight (1/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
+| Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
+| Flashlight                    	|  ✅	| Anbox patches                    	|  ✅❔	| Rotation            	|  ✅ 	|
+| Photo                         	|  ✅	| AppArmor patches                 	|  ✅❔	| Touchscreen          	|  ✅ 	|
+| Video (1080p) Sw with mic & Hw no Mic	|  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ✅ 	|
+| Switching between cameras     	|  ✅	| Offline charging                 	|  ✅❔	| Loudspeaker          	|  ✅	|
+| Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅❔	| Microphone(Built&Back)|  ✅	|
+| Carrier info, signal strength 	|  ✅ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
+| Data connection (4G ok)              	|  ✅ 	| RTC time (only in RO)                	|  ✖️ 	| Pin unlock           	|  ✅ 	|
+| Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot (power off=shutdown)|  ✅ 	| ADB access          	|  ✖️✖️ |
+| MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
+| SMS in, out                    	|  ✅ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi (2.4GHz & 5GHz)  |  ✅	|
+| Change audio routing          	|  ✅	| GPU Support (Max_freq:585MHz->675MHz)	|  ✅ 	| Hotspot		|  ✖️	|
+| Voice in calls **               	|  ✅ 	| NFC                                   |  ❔   | Flight mode           |  ✅	|
+| Volume control in calls            	|  ✖️ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
+| Double touch to wake            	|  ✅ 	|
+| FM radio                      	|  ❔ 	|
+
+- **✅** *Confirmed working.*
+- **✅✖️** *Working to some extent but with issues.*
+- **✖️** *Not Working.*
+- **❔** *Not tested.*
+- **✖️✖️** *Global issue.*
+
+** : Voice is audible but at maximum level
+  
+NFC on Droidian seems to be a global issue.  
+120Hz by default.  
+Sound not linear.  
+Output to speaker - speaker test works.  
+Change audio routing : yes with Droidian and only headset or hands-free mode with calls app
+  
+BUG with proximity sensor during call or when the phone rings.  
+Can't change volume during call : voice_send_vol_step_cmd: DSP returned error[ADSP_EFAILED]
+
+### Already included in adaptation vayu :  
+-> needed : 70-vayu-fix-torch.rules + add android_camera group 
+GPU max_freq 675MHz ok with patch  
+GPU auto increase frequency does NOT work by default. -> you need to set min_freq 675MHz  
+Mics routing is not correct, solve with mixer_paths_overlay_static.xml - Mic volume increase is correct for me. 
+  
+HW video recording with sound needs libaudioclient fix and droidmedia fix but is not sufficient.  
+Video with sound 1080p Software with sound and Hardware (Droidian-camera v2) only without mic.   
+
+## Waydroid A13
+|                               	|    	|                                  	|    	| 
+|-------------------------------	|----	|----------------------------------	|----	|
+| Torchlight (max ??)                  	|  ✅	| GPS                   |  ✅ 	|
+| Vibration                     	|  ❔ 	| Proximity           	|  ✅ 	|
+| Flashlight                    	|  ✅	| Rotation            	|  ✅ 	|
+| Photo                         	|  ✅	| NFC                   |  	|
+| Video (1080p + mic) hw - 4k cam2api 	|  ✅	| Microphone            |  ✅	|
+| Compass                       	|  ✅	| Accelerometer         |  ✖️	|
+| Gyroscope                       	|  ✅	| Magnetic field        |  ✅	|
+| GPU Support (glmark2 test)           	|  ✅	|                       |  	|
+
+Video recording with hardware encoding with Waydroid : qcom.encoder.avc h264 + HEVC (h265) - 1080p max @camera1 api - 4k max @camera2 api  
+Video recording with mic on OpenCamera needs ccodec disabled (debug.stagefright.ccodec=0 in /var/lib/waydroid/waydroid_base.prop and /var/lib/waydroid/waydroid.prop)  
+NFC A13 : android.hardware.nfc.* /var/lib/waydroid/host-permissions/ + ...  
+Some sensors need to be filtered (UBT seems to do it on Vayu)  
+GPU auto increase frequency works by default.  
+GPU max_freq 675MHz ok with patch  
+  
+Update 101 - 2025-11-30 : ok   
+
+## Installation
+
+This is the default install, just follow the instructions at the [wiki home](https://github.com/droidian-vayu/device-page/wiki)
