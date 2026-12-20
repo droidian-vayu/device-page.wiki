@@ -8,8 +8,8 @@ This is a **technical** comparison of features, tests, patchs, fix and unsolved 
 | No reboot needed for 1 week    	|  ✅	| Fingerprint reader  	                |  ✅	| Waydroid		|  ✅	|
 | Torchlight (495/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
-| Flashlight                    	|  ✅	| Anbox patches                    	|  ❔❔	| Rotation            	|  ✅ 	|
-| Photo                         	|  ✅	| AppArmor patches                 	|  ❔❔	| Touchscreen          	|  ✅ 	|
+| Flashlight                    	|  ✅	| Anbox patches                    	|  ✅	| Rotation            	|  ✅ 	|
+| Photo                         	|  ✅	| AppArmor patches (and not in kernel) 	|  ✖️✖️	| Touchscreen          	|  ✅ 	|
 | Video (4k) Sw & Hw with Mic		|  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ✅ 	|
 | Switching between cameras     	|  ✅	| Offline charging                 	|  ✅	| Loudspeaker          	|  ✅	|
 | Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅	| Microphone(Built&Back)|  ✅	|
