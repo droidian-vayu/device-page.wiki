@@ -18,8 +18,8 @@ _You can find [Latest stable here](https://github.com/droidian-vayu/droidian-ima
 | No reboot needed for 1 week    	|  ✅	| Fingerprint reader  	                |  ✖️  	| Waydroid		|  ✅	|
 | Torchlight (1/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
-| Flashlight                    	|  ✅	| Anbox patches                    	|  ❔❔	| Rotation            	|  ✅ 	|
-| Photo                         	|  ✅	| AppArmor patches                 	|  ❔❔	| Touchscreen          	|  ✅ 	|
+| Flashlight                    	|  ✅	| Anbox patches                    	|  ✅	| Rotation            	|  ✅ 	|
+| Photo                         	|  ✅	| AppArmor patches (but in kernel)     	|  ✖️✖️	| Touchscreen          	|  ✅ 	|
 | Video (4k) Sw & Hw with Mic	        |  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ✅ 	|
 | Switching between cameras     	|  ✅	| Offline charging                 	|  ✅	| Loudspeaker          	|  ✅	|
 | Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅	| Microphone(Built&Back)|  ✅	|
@@ -194,8 +194,8 @@ Just follow the instructions in the release notes, identical procedure to option
 | No reboot needed for 1 week    	|  ✅	| Fingerprint reader  	                |  ✅  	| Waydroid		|  ✅	|
 | Torchlight (1/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
-| Flashlight                    	|  ✅	| Anbox patches                    	|  ❔❔	| Rotation            	|  ✅ 	|
-| Photo                         	|  ✅	| AppArmor patches                 	|  ❔❔	| Touchscreen          	|  ✅ 	|
+| Flashlight                    	|  ✅	| Anbox patches                    	|  ✅	| Rotation            	|  ✅ 	|
+| Photo                         	|  ✅	| AppArmor patches (but in kernel)     	|  ✖️✖️	| Touchscreen          	|  ✅ 	|
 | Video (1080p) Sw with mic & Hw no Mic	|  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ✅ 	|
 | Switching between cameras     	|  ✅	| Offline charging                 	|  ✅	| Loudspeaker          	|  ✅	|
 | Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅	| Microphone(Built&Back)|  ✅	|
