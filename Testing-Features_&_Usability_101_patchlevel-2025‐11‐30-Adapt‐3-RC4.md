@@ -1,23 +1,28 @@
+This is a **technical** comparison of features, tests, patchs, fix and unsolved problem.
+
 # Features & Usability
 
 |                               	|    	|                                  	|    	|                      	|   	|
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
-| Manual brightness (max 4095/4095)     	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
-| No reboot needed for 1 week    	|  ❔	| Fingerprint reader  	                |  ✅  	| Waydroid		|  ✅	|
+| Manual brightness (max 4095/4095)    	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
+| No reboot needed for 1 week    	|  ✅	| Fingerprint reader  	                |  ✅	| Waydroid		|  ✅	|
 | Torchlight (495/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
-| Vibration                     	|  ✅ 	| Hardware video playback          	|  ❔ 	| Proximity           	|  ✅ 	|
-| Flashlight                    	|  ✅	| Anbox patches                    	|  ✅❔	| Rotation            	|  ✅ 	|
-| Photo *                        	|  ✅	| AppArmor patches                 	|  ✅❔	| Touchscreen          	|  ✅ 	|
-| Video (2160p (4k)) Sw & Hw & Mic     	|  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ✅ 	|
-| Switching between cameras *    	|  ✅✖️	| Offline charging                 	|  ✅❔	| Loudspeaker          	|  ✅	|
-| Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅❔	| Microphone(Built&Back)|  ✅	|
-| Carrier info, signal strength 	|  ❔ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
-| Data connection               	|  ❔ 	| RTC time                         	|  ❔ 	| Pin unlock           	|  ✅ 	|
-| Incoming, outgoing calls      	|  ❔ 	| Shutdown / Reboot (power=reboot)     	|  ✅ 	| ADB access          	|  ✖️✖️ |
-| MMS in, out                   	|  ❔ 	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
-| SMS in, out                    	|  ❔ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi			|  ✅	|
-| Change audio routing           	|  ❔	| Flight mode                      	|  ✅ 	| Hotspot		|  ✖️	|
-| Voice in calls **               	|  ❔ 	| NFC                                   |  ❔   | 
+| Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
+| Flashlight                    	|  ✅	| Anbox patches                    	|  ❔❔	| Rotation            	|  ✅ 	|
+| Photo                         	|  ✅	| AppArmor patches                 	|  ❔❔	| Touchscreen          	|  ✅ 	|
+| Video (4k) Sw & Hw with Mic		|  ✅	| Battery percentage               	|  ✅ 	| Earphones (Jack)     	|  ✅ 	|
+| Switching between cameras     	|  ✅	| Offline charging                 	|  ✅	| Loudspeaker          	|  ✅	|
+| Dual SIM functionality        	| ✖️✖️ 	| Online charging                  	|  ✅	| Microphone(Built&Back)|  ✅	|
+| Carrier info, signal strength 	|  ✅ 	| SD card detection and access     	|  ✅ 	| Volume control       	|  ✅ 	|
+| Data connection (4G ok)              	|  ✅ 	| RTC time (only in RO)                	|  ✅✖️	| Pin unlock           	|  ✅ 	|
+| Incoming, outgoing calls      	|  ✅ 	| Shutdown / Reboot (power off=shutdown)|  ✅ 	| ADB access          	|  ✖️✖️ |
+| MMS in, out                   	|  ✖️✖️	| Wireless External monitor        	|  ✖️✖️	| MTP access (client)  	|  ✅ 	|
+| SMS in, out                    	|  ✅ 	| Bluetooth (car ?)                    	|  ✅ 	| WiFi (2.4GHz & 5GHz)  |  ✅	|
+| Change audio routing          	|  ✅	| GPU Support (Max_freq:675MHz)        	|  ✅ 	| Hotspot		|  ✅	|
+| Voice in calls **               	|  ✅ 	| NFC                                   |  ✖️✖️ | Flight mode           |  ✅	|
+| Volume control in calls            	|  ✅ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
+| Double touch to wake            	|  ✅ 	|
+| FM radio                      	|  ❔ 	|
 
 - **✅** *Confirmed working.*
 - **✅✖️** *Working to some extent but with issues.*
@@ -56,8 +61,13 @@ So Vayu GPU is locked to 257MHz and the GPU max is 675MHz
 # Waydroid A13
 |                               	|    	|                                  	|    	| 
 |-------------------------------	|----	|----------------------------------	|----	|
-| Torchlight (max ??)                  	|  ✅	| GPS ***               |  ✅ 	|
-| Vibration                     	|  ❔ 	| Proximity           	|  ❔ 	|
-| Flashlight                    	|  ✅	| Rotation            	|  ❔ 	|
+| Torchlight (max ??)                  	|  ✅	| GPS                   |  ✅ 	|
+| Vibration                     	|  ❔ 	| Proximity           	|  ✅ 	|
+| Flashlight                    	|  ✅	| Rotation            	|  ✅ 	|
 | Photo                         	|  ✅	| NFC                   |  ✅	|
-| Video                         	|  ✖️	|
+| Video (4k + mic) hw (cam_api 1 & 2) 	|  ✅	| Microphone            |  ✅	|
+| Compass                       	|  ✅	| Accelerometer         |  ✖️	|
+| Gyroscope                       	|  ✅	| Magnetic field        |  ✅	|
+| GPU Support (glmark2 test)           	|  ✅	|                       |  	|
+
+Look to [Assessment page](https://github.com/droidian-vayu/device-page/wiki/Assessment-of-Vayu-images-and-installation-choices#2-droidian-101--kernel-lts-414-355--miui-12590-vendor--new-adaptations-option--2)
