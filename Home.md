@@ -19,8 +19,7 @@
 | Change audio routing          	|  ✅	| GPU Support                   	|  ✅ 	| Hotspot		|  ✖️	|
 | Voice in calls **               	|  ✅	| NFC                                   |  ✖️✖️ | Flight mode           |  ✅	|
 | Volume control in calls            	|  ✅ 	| USB Network                           |  ✅   | Notification LED      |  ❔	|
-| Double touch to wake            	|  ✅ 	|
-| FM radio                      	|  ❔ 	|
+| Double touch to wake            	|  ✅ 	| FM radio                      	|  ❔ 	|
 
 - **✅** *Confirmed working.*
 - **✅✖️** *Working to some extent but with issues.*
