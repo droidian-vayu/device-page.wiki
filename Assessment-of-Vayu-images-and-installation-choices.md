@@ -15,7 +15,7 @@ _You can find [Latest stable here](https://github.com/droidian-vayu/droidian-ima
 |                               	|    	|                                  	|    	|                      	|   	|
 |-------------------------------	|----	|----------------------------------	|----	|----------------------	|---	|
 | Manual brightness (max 4095/4095)    	|  ✅ 	| Battery lifetime > 24h from 100% 	|  ✅ 	| Automatic brightness  |  ❔	|
-| No reboot needed for 1 week    	|  ✅	| Fingerprint reader  	                |  ✖️  	| Waydroid		|  ✅	|
+| No reboot needed for 1 week    	|  ✅	| Fingerprint reader ****               |  ✖️  	| Waydroid		|  ✅	|
 | Torchlight (1/?)                  	|  ✅	| Boot into UI                     	|  ✅ 	| GPS ***               |  ✅ 	|
 | Vibration                     	|  ✅ 	| Hardware video playback (only with Qt)|  ✅ 	| Proximity           	|  ✅ 	|
 | Flashlight                    	|  ✅	| Anbox patches                    	|  ✅	| Rotation            	|  ✅ 	|
@@ -41,7 +41,8 @@ _You can find [Latest stable here](https://github.com/droidian-vayu/droidian-ima
 - **✖️✖️** *Global issue.*
 
 ** : Voice level can be changed but the lower steps don't work (pulseaudio-modules-droid-modern issue) (non linear curve).  
-*** : Look to Wiki to understand different possible configuration.      
+*** : Look to Wiki to understand different possible configuration.  
+**** : Fingerprint reader works with Sailfish/Droidian vendor so it could be fix along the lines of Droidian vendor.     
   
 NFC on Droidian seems to be a global issue.  
 60Hz by default.  
