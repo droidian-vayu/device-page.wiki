@@ -1,10 +1,10 @@
 Today we have 3 choices for Droidian on Vayu : 
-1. The **current supported** port : The replacement of Droidian/Sailfish vendor with MIUI 12.5.9.0 : Droidian 101 + kernel 4.14-190 + MIUI 12.5.9.0 Vendor + Adaptations for Miui - **Stable** and **working**
+1. The **currently supported** port : The replacement of Droidian/Sailfish vendor with MIUI 12.5.9.0 : Droidian 101 + kernel 4.14-190 + MIUI 12.5.9.0 Vendor + Adaptations for Miui - **Stable** and **working**
 2. The new kernel with MIUI 12.5.9.0 vendor : Droidian 101 + kernel **LTS** 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations - Stable today, but keeping it for advanced users.
-3. Conventional (but **DEPRECIATED**), more stable and tested but with less features and with **call volume issues** : Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (it's still possible but depreciated)  
+3. Conventional (but **DEPRECATED**), more stable and tested but with less features and with **call volume issues** : Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (it's still possible but deprecated)  
    
    
-This is a **technical** comparison of features, tests, patchs, fix and unsolved problem.
+This is a **technical** comparison of features, tests, patches, fixes and unsolved problems.
 
 # 1) Droidian 101 + kernel 4.14-190 + Miui 12.5.9 Vendor (Option : 1)
 Tests done with Droidian 101 stable : 20251024 - Oct 24, 2025  
@@ -41,8 +41,8 @@ _You can find [Latest stable here](https://github.com/droidian-vayu/droidian-ima
 - **✖️✖️** *Global issue.*
 
 ** : Voice level can be changed but the lower steps don't work (pulseaudio-modules-droid-modern issue) (non linear curve).  
-*** : Look to Wiki to understand different possible configuration.  
-**** : Fingerprint reader works with Sailfish/Droidian vendor so it could be fix along the lines of Droidian vendor.     
+*** : Look to the Wiki to understand different possible configuration.  
+**** : Fingerprint reader works with Sailfish/Droidian vendor so it could be fixed along the lines of Droidian vendor.     
   
 NFC on Droidian seems to be a global issue.  
 60Hz by default.  
@@ -98,13 +98,7 @@ Need wiki lxc waydroid add for mic
 ## Installation
 
 You must exclude the vendor partition from the flashing process.
-When following the [readme](https://github.com/droidian-vayu/droidian-images/blob/droidian/README.md) instructions:
-
-* if following the recommended way with the fastboot-flashable image - at step 3 you must use the script `flash_all_except_vendor.sh` (or `flash_all_except_vendor.bat` if on windows)
-* if following the recovery-flashable zip way you must omit step 6 to avoid flashing the droidian vendor image and leave the miui vendor in place
-
-After installation you will need to install two additional packages:
-`sudo apt install adaptation-xiaomi-vayu-miui-vendor adaptation-xiaomi-vayu-miui-vendor-configs`
+This is the default at the moment, just follow the [readme](https://github.com/droidian-vayu/droidian-images/blob/droidian/README.md) instructions.
 
 # 2) Droidian 101 + kernel LTS 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations (Option : 2)
 Tests done with Droidian 101 LTS : patchlevel 2025-11-30 Adapt-3 RC4 - Built : 20260218 - Feb 18, 2026.  
@@ -184,7 +178,7 @@ Need wiki lxc waydroid add for photo and video
 
 Just follow the instructions in the release notes, identical procedure to option 1 
 
-# 3) Depreciated : Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (Option : 3)
+# 3) Deprecated : Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (Option : 3)
 [Latest stable](https://github.com/droidian-vayu/droidian-images/releases/tag/droidian/101.20261023) : 20261023 - Oct 23, 2026
 
 ## Features & Usability
@@ -261,4 +255,4 @@ Update 101 - 2025-11-30 : ok
   
 ## Installation
 
-This is the default install, just follow the instructions at the [wiki Installation-guide](https://github.com/droidian-vayu/device-page/wiki/Installation-guide)
+This is deprecated, the instructions can still be found at the [wiki Installation-guide](https://github.com/droidian-vayu/device-page/wiki/Installation-guide)
